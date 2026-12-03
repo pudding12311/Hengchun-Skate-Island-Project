@@ -1,0 +1,6125 @@
+/* ==========================================================================
+   恆春板島｜HENGCHUN SKATE ISLAND — 海報風格動物共創版
+   Risograph Poster Orange (#DF6433) × Hand-Drawn Ink (#141414) × YL57 Yellow
+   ========================================================================== */
+
+:root {
+  /* Poster Core Palette (sampled directly from 海報｜想像整個恆春都是我的滑板場.pdf) */
+  --poster-orange: #DF6433;
+  --poster-orange-deep: #C44E21;
+  --poster-orange-speck: rgba(126, 36, 9, 0.22);
+  --crosswalk-peach: #F8CAB5;
+
+  /* Paper & Ink */
+  --cream: #FFF7EA;
+  --cream-card: #FFFDF8;
+  --ink: #141414;
+  --ink-soft: #3B3632;
+  --white: #FFFFFF;
+
+  /* Skateboard Deck Accents (from the 6 animals' YL57 boards) */
+  --yl-yellow: #F6D03B;
+  --yl-yellow-bright: #FFE162;
+  --pangolin-teal: #0E6C6A;
+  --deer-sage: #8CA89A;
+  --squirrel-tangerine: #EE8A34;
+  --rabbit-brown: #943A1B;
+
+  /* Hard Poster / Comic Shadows & Borders */
+  --border-ink: 3px solid var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+
+  /* Fonts */
+  --font-display: "Noto Sans TC", "Noto Serif TC", sans-serif;
+  --font-serif: "Noto Serif TC", Georgia, serif;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--poster-orange);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--cream);
+  line-height: 1.72;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+body.modal-open .page-dots {
+  opacity: 0;
+  pointer-events: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.container {
+  width: min(1160px, 90vw);
+  margin: 0 auto;
+}
+
+/* Risograph Poster Ink Speckles Overlay */
+.riso-speckles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0.34;
+  background-image:
+    radial-gradient(rgba(20, 20, 20, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(120, 34, 8, 0.14) 1.5px, transparent 1.5px);
+  background-size: 29px 29px, 53px 53px;
+  background-position: 0 0, 14px 19px;
+}
+
+/* Poster Orange Section Texture Helper */
+.section-poster-orange,
+.stage-hero {
+  background-color: var(--poster-orange);
+  background-image:
+    radial-gradient(var(--poster-orange-speck) 1.4px, transparent 1.4px),
+    radial-gradient(rgba(255, 240, 224, 0.12) 1px, transparent 1px);
+  background-size: 38px 38px, 23px 23px;
+  background-position: 0 0, 11px 13px;
+}
+
+/* ==========================================================================
+   Sticky Navigation (Stage 4)
+   ========================================================================== */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  padding: 0.75rem 1.25rem;
+  transform: translateY(-120%);
+  opacity: 0;
+  transition: transform 0.38s var(--ease-out), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sticky-nav.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sticky-nav-inner {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.7rem;
+  background: var(--cream-card);
+  border: var(--border-ink);
+  border-radius: 999px;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 900;
+}
+
+.nav-brand-mascot {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.nav-brand-zh {
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+}
+
+.nav-brand-en {
+  font-size: 0.72rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  background: var(--yl-yellow);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.nav-links a {
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  background: var(--ink);
+  color: var(--yl-yellow);
+}
+
+.nav-cta-btn {
+  border: 2.5px solid var(--ink);
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.86rem;
+  padding: 0.48rem 1rem;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
+}
+
+.nav-cta-btn:hover {
+  background: var(--yl-yellow-bright);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ==========================================================================
+   【階段一】全螢幕入口首頁（Landing Hero — 經典海報版面）
+   ========================================================================== */
+.stage-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.6vw, 1.9rem) clamp(1.1rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem);
+  color: var(--white);
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 4px solid var(--ink);
+}
+
+.hero-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+  z-index: 5;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.28);
+  transform: rotate(-1.5deg);
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yl-yellow);
+  box-shadow: 0 0 0 0 rgba(246, 208, 59, 0.85);
+  animation: pulseLive 1.8s infinite;
+}
+
+@keyframes pulseLive {
+  0% { box-shadow: 0 0 0 0 rgba(246, 208, 59, 0.85); }
+  70% { box-shadow: 0 0 0 10px rgba(246, 208, 59, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(246, 208, 59, 0); }
+}
+
+.brand-zh {
+  font-weight: 900;
+  font-size: 0.98rem;
+  letter-spacing: 0.12em;
+}
+
+.brand-divider {
+  opacity: 0.45;
+}
+
+.brand-en {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--yl-yellow);
+}
+
+/* Circular White Line-Art 小黃間 Stamp (from poster top-right) */
+.xhj-poster-stamp {
+  width: clamp(74px, 9vw, 108px);
+  height: clamp(74px, 9vw, 108px);
+  color: var(--white);
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-bounce);
+  filter: drop-shadow(0 4px 0 rgba(20, 20, 20, 0.16));
+}
+
+.xhj-poster-stamp:hover {
+  transform: rotate(8deg) scale(1.07);
+}
+
+.xhj-stamp-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero Poster Typography Stage */
+.hero-poster-stage {
+  position: relative;
+  z-index: 5;
+  width: min(1140px, 100%);
+  margin: 0.5rem auto 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-poster-copy {
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.poster-kicker-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.poster-word-imagine {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  display: inline-block;
+  transform: rotate(-5.5deg);
+  text-shadow: 5px 5px 0 rgba(20, 20, 20, 0.24);
+}
+
+.poster-fm-sticker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(3deg);
+  margin-bottom: 0.65rem;
+}
+
+.hero-title {
+  margin: 0.35rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+
+.hero-title-sub {
+  font-weight: 900;
+  font-size: clamp(1.55rem, 3.8vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-shadow: 4px 4px 0 rgba(20, 20, 20, 0.22);
+}
+
+.hero-title-giant {
+  font-weight: 900;
+  font-size: clamp(3.1rem, 8.2vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: 0.05em;
+  margin-top: 0.1rem;
+  text-shadow: 6px 6px 0 rgba(20, 20, 20, 0.26);
+}
+
+/* Poster Tilted Black Tape Tags */
+.poster-tape-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin: 1.35rem 0 1.6rem;
+}
+
+.poster-tape {
+  border: 2.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 900;
+  font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+  letter-spacing: 0.12em;
+  padding: 0.5rem 1.25rem;
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.2s var(--ease-bounce), background 0.2s ease, color 0.2s ease;
+}
+
+.poster-tape.tape-a {
+  transform: rotate(-3.5deg);
+}
+
+.poster-tape.tape-b {
+  transform: rotate(2.5deg);
+}
+
+.poster-tape:hover {
+  background: var(--yl-yellow);
+  color: var(--ink);
+  transform: rotate(0deg) translateY(-3px) scale(1.04);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary-hero {
+  border: 3.5px solid var(--ink);
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+  letter-spacing: 0.08em;
+  padding: 1rem 2.15rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 7px 7px 0 var(--ink);
+  transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary-hero:hover {
+  background: var(--yl-yellow-bright);
+  transform: translate(-2px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.btn-primary-hero:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-primary-hero .btn-arrow {
+  font-size: 1.3rem;
+  transition: transform 0.2s var(--ease-bounce);
+}
+
+.btn-primary-hero:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* Side Floating Rabbit & Squirrel Stickers */
+.hero-side-stickers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: flex-end;
+}
+
+.floating-sticker {
+  position: relative;
+  width: clamp(105px, 12vw, 148px);
+  animation: stickerFloat 4.2s ease-in-out infinite;
+}
+
+.floating-sticker.sticker-squirrel {
+  animation-delay: -1.8s;
+  transform: translateX(-18px);
+}
+
+.floating-sticker img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 5px 0 rgba(20, 20, 20, 0.24));
+}
+
+.sticker-bubble {
+  position: absolute;
+  top: -12px;
+  left: -18px;
+  background: var(--white);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+@keyframes stickerFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+/* ==========================================================================
+   Hero Iconic Abbey-Road Zebra Crosswalk & Animal Parade
+   ========================================================================== */
+.hero-crosswalk-zone {
+  position: relative;
+  margin: 0.6rem calc(clamp(1.1rem, 4vw, 3rem) * -1) 0.5rem;
+  padding: 1.2rem clamp(1rem, 4vw, 3rem) 0.5rem;
+  z-index: 4;
+}
+
+.crosswalk-stripes {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0.2rem;
+  height: clamp(68px, 10vw, 118px);
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(1rem, 3vw, 2.6rem);
+  transform: perspective(420px) rotateX(28deg);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.crosswalk-stripes span {
+  background: var(--crosswalk-peach);
+  opacity: 0.84;
+  transform: skewX(-24deg);
+}
+
+.animal-parade {
+  position: relative;
+  z-index: 3;
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: clamp(0.25rem, 2vw, 1.5rem);
+}
+
+.parade-animal {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s var(--ease-bounce);
+  animation: animalStride 2.6s ease-in-out infinite;
+}
+
+.parade-animal img {
+  height: clamp(92px, 16vw, 195px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 0 rgba(20, 20, 20, 0.2));
+}
+
+.animal-boar img { height: clamp(82px, 13.5vw, 160px); }
+.animal-pangolin img { height: clamp(95px, 15.5vw, 180px); }
+.animal-deer img { height: clamp(108px, 17.5vw, 208px); }
+.animal-dog img { height: clamp(104px, 17vw, 202px); }
+
+.animal-boar { animation-delay: 0s; }
+.animal-pangolin { animation-delay: 0.35s; }
+.animal-deer { animation-delay: 0.7s; }
+.animal-dog { animation-delay: 1.05s; }
+
+@keyframes animalStride {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1.5deg); }
+}
+
+.parade-animal:hover,
+.parade-animal.is-popped {
+  animation-play-state: paused;
+  transform: translateY(-14px) scale(1.08) rotate(-2deg);
+}
+
+.animal-bubble {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.85);
+  opacity: 0;
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-bounce);
+  pointer-events: none;
+}
+
+.parade-animal:hover .animal-bubble,
+.parade-animal.is-popped .animal-bubble {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.hero-bottombar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 0.35rem;
+}
+
+.hero-route-preview {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(20, 20, 20, 0.28);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+}
+
+.hero-route-preview .sep {
+  color: var(--yl-yellow);
+}
+
+.hero-skip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: var(--ink);
+  padding: 0.48rem 1.05rem;
+  border-radius: 999px;
+  background: var(--cream-card);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.2s var(--ease-bounce), background 0.2s ease;
+}
+
+.hero-skip-link:hover {
+  background: var(--yl-yellow);
+  transform: translateY(2px);
+}
+
+.down-arrow {
+  display: inline-block;
+  animation: bobDown 1.8s ease-in-out infinite;
+}
+
+@keyframes bobDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* ==========================================================================
+   Shared Full-Screen Overlay Mechanics (Stage 2 & Stage 3)
+   ========================================================================== */
+.stage-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out), visibility 0.35s ease;
+}
+
+.stage-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   【階段二】路線選擇畫面（Route Selection — 海報雙路線貼紙卡）
+   ========================================================================== */
+.stage-routes {
+  overflow-y: auto;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.routes-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--poster-orange);
+  background-image:
+    radial-gradient(var(--poster-orange-speck) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px, 24px 24px;
+  z-index: -1;
+}
+
+.routes-container {
+  width: min(1160px, 92vw);
+  margin: auto;
+  padding: clamp(1.4rem, 3vw, 2.5rem) 0;
+}
+
+.routes-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.routes-header-center {
+  text-align: center;
+  max-width: 640px;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  background: var(--ink);
+  color: var(--yl-yellow);
+  padding: 0.25rem 0.85rem;
+  margin-bottom: 0.65rem;
+  transform: rotate(-1.5deg);
+}
+
+.routes-title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.8vw, 2.85rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 4px 4px 0 rgba(20, 20, 20, 0.24);
+}
+
+.routes-subtitle {
+  margin: 0.6rem 0 0;
+  color: var(--cream);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.btn-ghost-back,
+.btn-ghost-skip {
+  background: var(--cream-card);
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.18s var(--ease-bounce), background 0.18s ease;
+}
+
+.btn-ghost-back { justify-self: start; }
+.btn-ghost-skip { justify-self: end; }
+
+.btn-ghost-back:hover,
+.btn-ghost-skip:hover {
+  background: var(--yl-yellow);
+  transform: translate(-1px, -2px);
+}
+
+.route-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.85rem;
+}
+
+.route-select-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: visible;
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 3.5px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s var(--ease-bounce), box-shadow 0.28s ease;
+}
+
+.route-select-card:hover {
+  transform: translate(-3px, -5px);
+  box-shadow: 13px 13px 0 var(--ink);
+}
+
+.route-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  border-bottom: 3.5px solid var(--ink);
+}
+
+.route-card-media img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.route-select-card:hover .route-card-media img:first-child {
+  transform: scale(1.06);
+}
+
+.route-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.1) 0%, rgba(20, 20, 20, 0.45) 100%);
+}
+
+.route-tape-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.3rem 0.85rem;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 var(--yl-yellow);
+}
+
+.route-badge {
+  position: absolute;
+  bottom: 0.8rem;
+  left: 0.9rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.route-card-mascot {
+  position: absolute;
+  right: 0.55rem;
+  bottom: -0.2rem;
+  width: clamp(86px, 10vw, 118px);
+  height: auto;
+  filter: drop-shadow(3px 3px 0 rgba(20, 20, 20, 0.35));
+  transition: transform 0.25s var(--ease-bounce);
+}
+
+.route-select-card:hover .route-card-mascot {
+  transform: translateY(-6px) rotate(-5deg) scale(1.08);
+}
+
+.route-card-body {
+  padding: 1.45rem 1.65rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  flex: 1;
+}
+
+.route-card-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.route-path-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 10px;
+  background: #F4E9D7;
+  border: 2px solid var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.path-arrow {
+  color: var(--poster-orange);
+  font-weight: 900;
+}
+
+.route-card-a .path-highlight { color: var(--pangolin-teal); }
+.route-card-b .path-highlight { color: var(--poster-orange-deep); }
+
+.route-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.route-tags span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.route-preview-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.btn-select-route {
+  margin-top: 0.35rem;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 0.92rem 1.3rem;
+  font-size: 1.02rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
+}
+
+.route-card-a .btn-select-route {
+  background: var(--pangolin-teal);
+  color: var(--white);
+}
+
+.route-card-b .btn-select-route {
+  background: var(--poster-orange);
+  color: var(--white);
+}
+
+.btn-select-route:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+/* ==========================================================================
+   【階段三】沉浸式模擬播放器（Full-Screen Simulation Player）
+   ========================================================================== */
+.stage-player {
+  z-index: 400;
+  background: #101214;
+  color: var(--white);
+}
+
+.player-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: ew-resize;
+}
+
+.sim-video,
+.sim-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sim-video {
+  display: none;
+  z-index: 2;
+}
+
+.sim-video.is-active {
+  display: block;
+}
+
+.sim-canvas {
+  z-index: 1;
+}
+
+.player-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 16, 16, 0.72) 0%, rgba(16, 16, 16, 0.06) 25%, rgba(16, 16, 16, 0.12) 70%, rgba(16, 16, 16, 0.84) 100%);
+}
+
+/* Top-Left Poster-Styled HUD */
+.player-hud-tl {
+  position: absolute;
+  top: clamp(0.9rem, 2.2vw, 1.65rem);
+  left: clamp(0.9rem, 2.2vw, 1.65rem);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: min(490px, calc(100vw - 1.8rem));
+}
+
+.hud-radio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2.5px solid var(--yl-yellow);
+  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.55);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.hud-live-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FF4136;
+  box-shadow: 0 0 0 0 rgba(255, 65, 54, 0.85);
+  animation: pulseLive 1.5s infinite;
+}
+
+.hud-live-tag {
+  background: var(--poster-orange);
+  color: var(--white);
+  font-size: 0.68rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+}
+
+.hud-progress-card {
+  padding: 0.9rem 1.15rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(20, 20, 20, 0.86);
+  backdrop-filter: blur(10px);
+  border: 2.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 5px 5px 0 rgba(20, 20, 20, 0.5);
+}
+
+.hud-route-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.hud-route-title {
+  font-weight: 900;
+  font-size: 0.96rem;
+  color: var(--yl-yellow);
+}
+
+.hud-telemetry {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hud-stops {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  margin-bottom: 0.55rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hud-stop.is-active {
+  color: var(--yl-yellow);
+  font-weight: 900;
+}
+
+.hud-rail {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.hud-rail-bg {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.hud-rail-fill {
+  position: absolute;
+  left: 0;
+  height: 6px;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--yl-yellow), var(--poster-orange));
+}
+
+.hud-rail-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  transform: translateX(-50%);
+}
+.node-start { left: 0%; }
+.node-mid { left: 50%; }
+.node-end { left: 100%; }
+
+/* Animal Skater Riding Along the Progress Bar */
+.hud-rail-cursor {
+  position: absolute;
+  left: 0%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -62%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 var(--ink));
+}
+
+.hud-rail-cursor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Top-Right Controls */
+.player-hud-tr {
+  position: absolute;
+  top: clamp(0.9rem, 2.2vw, 1.65rem);
+  right: clamp(0.9rem, 2.2vw, 1.65rem);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hud-btn {
+  border: 2.5px solid var(--ink);
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 900;
+  padding: 0.56rem 1.05rem;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: transform 0.18s var(--ease-bounce), background 0.18s ease;
+}
+
+.hud-btn:hover {
+  background: var(--yl-yellow-bright);
+  transform: translate(-1px, -2px);
+}
+
+.hud-btn-outline {
+  background: var(--cream-card);
+  color: var(--ink);
+}
+
+/* Bottom HUD */
+.player-hud-bottom {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2rem);
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.hud-caption-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.82rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(20, 20, 20, 0.88);
+  border: 2.5px solid var(--yl-yellow);
+  box-shadow: 5px 5px 0 rgba(20, 20, 20, 0.55);
+}
+
+.hud-caption-badge {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+  background: var(--poster-orange);
+  color: var(--white);
+}
+
+.hud-caption-text {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.hud-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hud-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hud-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--cream-card);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.92rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.hud-icon-btn:hover {
+  background: var(--yl-yellow);
+  transform: translate(-1px, -1px);
+}
+
+.hud-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.hud-lean-meter {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.84);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+}
+
+.lean-label {
+  color: var(--yl-yellow);
+  font-weight: 900;
+}
+
+.lean-track {
+  position: relative;
+  width: 92px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.lean-center-mark {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateX(-50%);
+}
+
+.lean-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--yl-yellow);
+  border: 2px solid var(--ink);
+  transform: translate(-50%, -50%);
+  transition: left 0.08s linear;
+}
+
+.lean-hint {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.72rem;
+}
+
+/* End Screen Overlay */
+.player-end-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(20, 20, 20, 0.78);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out), visibility 0.4s ease;
+}
+
+.player-end-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.end-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 2.2rem clamp(1.5rem, 4vw, 2.5rem) 2rem;
+  border-radius: 24px;
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--poster-orange);
+  text-align: center;
+  transform: translateY(16px);
+  transition: transform 0.4s var(--ease-bounce);
+}
+
+.player-end-overlay.is-open .end-card {
+  transform: translateY(0);
+}
+
+.end-mascot {
+  width: 124px;
+  height: auto;
+  margin: -72px auto 0.4rem;
+  filter: drop-shadow(4px 5px 0 rgba(20, 20, 20, 0.25));
+}
+
+.end-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: var(--ink);
+  color: var(--yl-yellow);
+  padding: 0.28rem 0.85rem;
+  margin-bottom: 0.9rem;
+  transform: rotate(-1.5deg);
+}
+
+.end-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.end-subtitle {
+  margin: 0.75rem 0 1.65rem;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn-end-primary,
+.btn-end-secondary,
+.btn-end-tertiary {
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.92rem 1.25rem;
+  font-size: 0.98rem;
+  font-weight: 900;
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-end-primary {
+  border: 3px solid var(--ink);
+  background: var(--yl-yellow);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.btn-end-primary:hover {
+  background: var(--yl-yellow-bright);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.btn-end-secondary {
+  border: 3px solid var(--ink);
+  background: var(--poster-orange);
+  color: var(--white);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.btn-end-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.btn-end-tertiary {
+  border: 2px dashed var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-end-tertiary:hover {
+  background: #F4E9D7;
+}
+
+/* ==========================================================================
+   【階段四】體驗後的深度內容區（Post-Experience Sections — 海報誌風格）
+   ========================================================================== */
+.stage-post {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.post-section {
+  padding: clamp(4rem, 7.5vw, 6.2rem) 0;
+  position: relative;
+}
+
+.section-poster-orange {
+  color: var(--white);
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+}
+
+/* Skewed Crosswalk Divider Between Sections */
+.zebra-divider {
+  height: 36px;
+  background:
+    repeating-linear-gradient(
+      -52deg,
+      var(--crosswalk-peach) 0 38px,
+      var(--poster-orange) 38px 72px
+    );
+  border-top: 4px solid var(--ink);
+}
+
+.section-header-with-mascot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.section-header {
+  max-width: 780px;
+}
+
+.section-header-mascot {
+  width: clamp(92px, 11vw, 138px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(4px 5px 0 rgba(20, 20, 20, 0.22));
+  transition: transform 0.28s var(--ease-bounce);
+}
+
+.section-header-mascot:hover {
+  transform: translateY(-8px) rotate(-5deg) scale(1.06);
+}
+
+.mascot-flip {
+  transform: scaleX(-1);
+}
+
+.mascot-flip:hover {
+  transform: scaleX(-1) translateY(-8px) rotate(-5deg) scale(1.06);
+}
+
+.poster-black-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--ink);
+  color: var(--yl-yellow);
+  padding: 0.35rem 0.95rem;
+  margin-bottom: 0.85rem;
+  transform: rotate(-1.8deg);
+  box-shadow: 4px 4px 0 rgba(20, 20, 20, 0.22);
+}
+
+.poster-black-pill.pill-small {
+  margin-bottom: 0;
+  transform: rotate(-1deg);
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.8vw, 2.95rem);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+}
+
+.text-poster-white {
+  color: var(--white);
+  text-shadow: 4px 4px 0 rgba(20, 20, 20, 0.22);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Block 1: Concept & Device ---------- */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.98fr;
+  gap: clamp(1.8rem, 3.8vw, 3rem);
+  align-items: start;
+}
+
+.poster-paper-box {
+  background: var(--cream-card);
+  border: var(--border-ink);
+  border-radius: 20px;
+  padding: 1.65rem 1.8rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+.lead-paragraph {
+  margin: 0;
+  font-size: 1.03rem;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.gameplay-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.gameplay-card {
+  padding: 1.3rem 1.4rem;
+  background: var(--yl-yellow);
+  border: var(--border-ink);
+  border-radius: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gameplay-card:nth-child(2) {
+  background: var(--cream-card);
+}
+
+.gameplay-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.14rem 0.55rem;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+
+.gameplay-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.18rem;
+  font-weight: 900;
+}
+
+.gameplay-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* Interactive Balance Board Visualizer (with selectable 6 animals!) */
+.device-visualizer {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 1.35rem;
+  border: var(--border-ink);
+  box-shadow: 8px 8px 0 var(--poster-orange);
+}
+
+.device-viz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0.9rem;
+}
+
+.device-status-pill {
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.device-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.device-screen-preview {
+  position: relative;
+  height: 136px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--poster-orange) 0%, #F4A36C 56%, #2C2927 56%, #181716 100%);
+  border: 2.5px solid rgba(255, 255, 255, 0.2);
+}
+
+.device-horizon {
+  position: absolute;
+  inset: -24px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.horizon-sun {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--yl-yellow);
+  border: 2.5px solid var(--ink);
+  transform: translateX(-50%);
+}
+
+.horizon-arch {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  width: 112px;
+  height: 52px;
+  transform: translateX(-50%);
+  border-radius: 10px 10px 0 0;
+  background: #A93818;
+  border: 2.5px solid var(--ink);
+}
+
+.horizon-arch::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 34px;
+  border-radius: 22px 22px 0 0;
+  background: var(--crosswalk-peach);
+  border: 2.5px solid var(--ink);
+  border-bottom: none;
+}
+
+.horizon-road {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 240px;
+  height: 68px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(90deg, #2B2B2B 0 18px, #3A3A3A 18px 36px);
+  clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%);
+}
+
+.device-screen-label {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0.7rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  background: rgba(20, 20, 20, 0.65);
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+}
+
+.board-rig-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+.board-deck-pivot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center 92%;
+  transition: transform 0.3s var(--ease-bounce);
+}
+
+.board-rider-img {
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: -10px;
+  z-index: 2;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+.board-deck {
+  width: min(295px, 88%);
+  height: 28px;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  border: 3px solid var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.board-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.board-trucks {
+  width: 170px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.board-trucks .wheel {
+  width: 24px;
+  height: 14px;
+  border-radius: 6px;
+  background: var(--poster-orange);
+  border: 2px solid var(--white);
+}
+
+.balance-base {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -1px;
+}
+
+.balance-cushion {
+  width: 62px;
+  height: 15px;
+  border-radius: 50% 50% 6px 6px;
+  background: var(--pangolin-teal);
+}
+
+.balance-plinth {
+  width: 230px;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.32rem 0.6rem;
+  border-radius: 8px;
+  background: #272727;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Animal Rider Picker Strip */
+.rider-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.rider-pick-btn {
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  transition: transform 0.18s var(--ease-bounce), border-color 0.18s ease, background 0.18s ease;
+}
+
+.rider-pick-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rider-pick-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--yl-yellow);
+}
+
+.rider-pick-btn.is-active {
+  background: var(--yl-yellow);
+  border-color: var(--white);
+  transform: scale(1.08);
+}
+
+.device-controls {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tilt-btn {
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.52rem 0.4rem;
+  border-radius: 10px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tilt-btn:hover,
+.tilt-btn.is-active {
+  background: var(--yl-yellow);
+  color: var(--ink);
+  border-color: var(--yl-yellow);
+  font-weight: 900;
+}
+
+/* Three Local Imagery Sticker Cards */
+.imagery-block {
+  margin-top: 4rem;
+}
+
+.subblock-heading {
+  margin-bottom: 1.5rem;
+}
+
+.imagery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.imagery-card {
+  position: relative;
+  background: var(--cream-card);
+  border: var(--border-ink);
+  border-radius: 20px;
+  padding: 1.6rem 1.55rem 1.85rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease;
+}
+
+.imagery-card:hover {
+  transform: translate(-3px, -5px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.card-tint-yellow { border-top: 10px solid var(--yl-yellow); }
+.card-tint-teal { border-top: 10px solid var(--pangolin-teal); }
+.card-tint-orange { border-top: 10px solid var(--poster-orange); }
+
+.imagery-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.imagery-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.imagery-tag {
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--yl-yellow);
+}
+
+.imagery-sticker {
+  position: absolute;
+  right: 1rem;
+  top: 3.1rem;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  transition: transform 0.25s var(--ease-bounce);
+}
+
+.imagery-card:hover .imagery-sticker {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.imagery-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.48rem;
+  font-weight: 900;
+  padding-right: 4.5rem;
+}
+
+.imagery-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  line-height: 1.84;
+}
+
+/* ---------- Block 2: Dual Routes Guide, Trivia & FM 104.8 Deck ---------- */
+.guide-routes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.guide-route-card {
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+.guide-route-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 3.5px solid var(--ink);
+}
+
+.guide-route-img-wrap img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-tape-tag {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.9rem;
+  transform: rotate(-2.5deg);
+  box-shadow: 3px 3px 0 var(--yl-yellow);
+}
+
+.guide-mascot {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0;
+  width: 96px;
+  height: auto;
+  filter: drop-shadow(3px 3px 0 rgba(20, 20, 20, 0.35));
+}
+
+.guide-route-content {
+  padding: 1.55rem 1.75rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.guide-route-path {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #F4E9D7;
+  border: 2px solid var(--ink);
+  padding: 0.18rem 0.65rem;
+  border-radius: 8px;
+  margin-bottom: 0.65rem;
+}
+
+.guide-route-content h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.guide-route-content p {
+  margin: 0 0 1.35rem;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.btn-try-route {
+  align-self: flex-start;
+  border: 2.5px solid var(--ink);
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease;
+}
+
+.btn-try-route:hover {
+  background: var(--yl-yellow-bright);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* Historical Trivia Box */
+.trivia-box {
+  margin: 2.35rem 0 2.85rem;
+  padding: 1.45rem 1.8rem;
+  border-radius: 20px;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  border: 3.5px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 1.45rem;
+}
+
+.trivia-stamp {
+  flex-shrink: 0;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--cream-card);
+  border: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--poster-orange-deep);
+  line-height: 1.1;
+  transform: rotate(-8deg);
+}
+
+.trivia-stamp span {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.trivia-stamp strong {
+  font-size: 1.32rem;
+}
+
+.trivia-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.14rem 0.55rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.trivia-body p {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+/* FM 104.8 Radio Deck (Chunky Poster Boombox) */
+.radio-deck {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 24px;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 3.5px solid var(--ink);
+  box-shadow: 10px 10px 0 rgba(20, 20, 20, 0.35);
+}
+
+.radio-deck-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.18);
+}
+
+.radio-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.radio-freq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 0.94rem;
+}
+
+.radio-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.25s ease;
+}
+
+.radio-deck.is-playing .radio-live-dot {
+  background: var(--poster-orange);
+  animation: pulseLive 1.5s infinite;
+}
+
+.radio-deck-title {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 900;
+}
+
+.radio-deck-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.radio-top-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.radio-dj-mascot {
+  width: 72px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.radio-deck.is-playing .radio-dj-mascot {
+  animation: djGroove 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes djGroove {
+  from { transform: rotate(-6deg) translateY(0); }
+  to { transform: rotate(6deg) translateY(-6px); }
+}
+
+.radio-dial {
+  min-width: 210px;
+}
+
+.dial-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.35rem;
+}
+
+.dial-active {
+  color: var(--yl-yellow);
+  font-weight: 700;
+}
+
+.dial-rail {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 10px);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dial-needle {
+  position: absolute;
+  top: -4px;
+  left: 63%;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--poster-orange);
+}
+
+.radio-now-playing {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 1.4rem 0;
+}
+
+.radio-play-circle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  background: var(--yl-yellow);
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  transition: transform 0.18s var(--ease-bounce), background 0.18s ease;
+}
+
+.radio-play-circle:hover {
+  background: var(--yl-yellow-bright);
+  transform: scale(1.07);
+}
+
+.radio-now-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.radio-tag {
+  font-size: 0.72rem;
+  color: var(--yl-yellow);
+  font-weight: 700;
+}
+
+.radio-time {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.radio-now-title {
+  font-size: 1.12rem;
+  font-weight: 900;
+  margin-bottom: 0.35rem;
+}
+
+.radio-now-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.radio-progress-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.radio-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--yl-yellow), var(--poster-orange));
+  transition: width 0.12s linear;
+}
+
+.radio-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 44px;
+  padding: 0 0.4rem;
+}
+
+.radio-eq span {
+  width: 5px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(246, 208, 59, 0.45);
+}
+
+.radio-deck.is-playing .radio-eq span {
+  background: var(--yl-yellow);
+  animation: eqBounce 0.85s ease-in-out infinite alternate;
+}
+
+.radio-deck.is-playing .radio-eq span:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.65s; }
+.radio-deck.is-playing .radio-eq span:nth-child(3) { animation-delay: 0.3s; animation-duration: 1s; }
+.radio-deck.is-playing .radio-eq span:nth-child(4) { animation-delay: 0.05s; animation-duration: 0.6s; }
+.radio-deck.is-playing .radio-eq span:nth-child(5) { animation-delay: 0.4s; animation-duration: 0.8s; }
+.radio-deck.is-playing .radio-eq span:nth-child(6) { animation-delay: 0.2s; animation-duration: 0.72s; }
+.radio-deck.is-playing .radio-eq span:nth-child(7) { animation-delay: 0.35s; animation-duration: 0.9s; }
+.radio-deck.is-playing .radio-eq span:nth-child(8) { animation-delay: 0.1s; animation-duration: 0.66s; }
+
+@keyframes eqBounce {
+  0% { height: 7px; }
+  100% { height: 42px; }
+}
+
+.radio-tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.radio-track-item {
+  width: 100%;
+  text-align: left;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.radio-track-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+  transform: translateX(3px);
+}
+
+.radio-track-item.is-selected {
+  background: rgba(246, 208, 59, 0.16);
+  border-color: var(--yl-yellow);
+}
+
+.track-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.track-play-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.radio-track-item.is-selected .track-play-icon {
+  background: var(--yl-yellow);
+  color: var(--ink);
+}
+
+.track-item-num {
+  font-size: 0.76rem;
+  color: var(--yl-yellow);
+  font-weight: 700;
+}
+
+.track-item-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.track-item-dur {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
+
+/* ---------- Block 3: Destination — 小黃間 ---------- */
+.destination-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(2rem, 4vw, 3.2rem);
+  align-items: start;
+}
+
+.destination-photo-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3.5px solid var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.destination-photo-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.destination-photo-tag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--white);
+  border: 2px solid var(--yl-yellow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.destination-photo-tag span {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--yl-yellow);
+}
+
+.destination-photo-tag strong {
+  font-size: 0.95rem;
+}
+
+.walk-mini-map {
+  margin-top: 1.35rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+  background: var(--cream-card);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.walk-map-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.walk-map-nodes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.walk-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.walk-node .node-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--pangolin-teal);
+  border: 2px solid var(--ink);
+}
+
+.walk-node.is-dest {
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  border: 2.5px solid var(--ink);
+}
+
+.walk-node.is-dest .node-dot {
+  background: var(--poster-orange);
+}
+
+.walk-connector {
+  flex: 1;
+  min-width: 78px;
+  border-top: 2.5px dashed var(--ink);
+  position: relative;
+  text-align: center;
+}
+
+.walk-badge {
+  position: relative;
+  top: -0.82rem;
+  background: var(--cream-card);
+  padding: 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.dest-brand-pill {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 900;
+  font-size: 0.88rem;
+  margin-bottom: 1.05rem;
+}
+
+.dest-story {
+  margin: 0 0 1.55rem;
+  font-size: 1rem;
+  line-height: 1.88;
+  color: var(--ink);
+}
+
+.shop-info-card {
+  background: var(--cream-card);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 1.6rem 1.7rem;
+  box-shadow: var(--shadow-md);
+}
+
+.shop-info-heading {
+  margin: 0 0 1.15rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  padding-bottom: 0.65rem;
+  border-bottom: 2px dashed rgba(20, 20, 20, 0.22);
+}
+
+.shop-info-list {
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.shop-info-row {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0.75rem;
+  font-size: 0.94rem;
+}
+
+.shop-info-row dt {
+  font-weight: 900;
+  color: var(--poster-orange-deep);
+}
+
+.shop-info-row dd {
+  margin: 0;
+}
+
+.signature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.signature-tags span {
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.24rem 0.7rem;
+  border-radius: 8px;
+  background: #FCECC2;
+  border: 2px solid var(--ink);
+}
+
+.btn-maps-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.96rem 1.35rem;
+  border-radius: 14px;
+  background: var(--poster-orange);
+  color: var(--white);
+  border: 3px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  transition: transform 0.18s var(--ease-bounce), box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.btn-maps-cta:hover {
+  background: var(--yl-yellow);
+  color: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+/* ---------- Block 4: Timeline & Credits (on Poster Orange) ---------- */
+.bts-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(2rem, 4vw, 3.2rem);
+  align-items: start;
+}
+
+.bts-col-title {
+  margin: 0 0 1.3rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 4px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.02rem;
+  top: 0.35rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--yl-yellow);
+  border: 3px solid var(--ink);
+}
+
+.timeline-day {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: var(--ink);
+  color: var(--yl-yellow);
+  padding: 0.16rem 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.timeline-card {
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-card h4 {
+  margin: 0 0 0.45rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.timeline-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+.day2-sublist {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.day2-sublist li {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  align-items: start;
+}
+
+.time-pill {
+  display: inline-block;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 900;
+  padding: 0.16rem 0.35rem;
+  border-radius: 6px;
+  background: var(--yl-yellow);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  margin-top: 0.12rem;
+}
+
+.credits-card {
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 1.8rem;
+  border: 3.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--yl-yellow);
+}
+
+.credits-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.credit-row {
+  padding-bottom: 0.95rem;
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.2);
+}
+
+.credit-row dt {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.2rem;
+}
+
+.credit-row dd {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--white);
+}
+
+.credit-placeholder {
+  color: var(--yl-yellow);
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+}
+
+.special-thanks {
+  margin-top: 1.35rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 2.5px solid var(--yl-yellow);
+}
+
+.thanks-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--poster-orange-deep);
+  margin-bottom: 0.3rem;
+}
+
+.special-thanks p {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* ---------- Footer (with Full 6-Animal Crew Lineup) ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--white);
+  padding: 2.5rem 0 2.75rem;
+}
+
+.footer-crew-strip {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.6rem, 2.5vw, 2.2rem);
+  padding-bottom: 1.85rem;
+  margin-bottom: 1.85rem;
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.18);
+  flex-wrap: wrap;
+}
+
+.footer-crew-strip img {
+  height: clamp(56px, 7.5vw, 84px);
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.22s var(--ease-bounce);
+}
+
+.footer-crew-strip img:hover {
+  transform: translateY(-8px) rotate(-6deg) scale(1.12);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.footer-sub {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--yl-yellow);
+  font-weight: 900;
+  padding: 0;
+  font-size: 0.92rem;
+}
+
+.footer-link-btn:hover,
+.footer-link-a:hover {
+  text-decoration: underline;
+  color: var(--yl-yellow-bright);
+}
+
+.footer-sep {
+  opacity: 0.35;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-poster-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-side-stickers {
+    display: none;
+  }
+
+  .concept-grid,
+  .destination-grid,
+  .bts-grid,
+  .route-cards-grid,
+  .guide-routes-grid,
+  .imagery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .routes-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .btn-ghost-back,
+  .btn-ghost-skip {
+    justify-self: center;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .section-header-with-mascot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-header-mascot {
+    width: 86px;
+  }
+
+  .gameplay-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-now-playing {
+    grid-template-columns: auto 1fr;
+  }
+
+  .radio-eq,
+  .radio-dial {
+    display: none;
+  }
+
+  .trivia-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .player-hud-tr {
+    top: auto;
+    bottom: 9.4rem;
+    right: 0.9rem;
+    left: 0.9rem;
+    justify-content: space-between;
+  }
+
+  .hud-btn {
+    font-size: 0.76rem;
+    padding: 0.45rem 0.8rem;
+  }
+
+  .lean-hint {
+    display: none;
+  }
+
+  .shop-info-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .hero-route-preview {
+    display: none;
+  }
+
+  .hero-bottombar {
+    justify-content: flex-end;
+  }
+}
+
+
+/* ==========================================================================
+   Single-Screen Viewport Fit System（單頁限縮於螢幕範圍・免捲動看完整頁）
+   ========================================================================== */
+
+/* Right-Side Page Dot Indicator */
+.page-dots {
+  position: fixed;
+  right: 1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.55rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.72);
+  border: 2px solid var(--ink);
+  backdrop-filter: blur(8px);
+}
+
+.page-dot {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid var(--ink);
+  transition: transform 0.2s var(--ease-bounce), background 0.2s ease;
+}
+
+.page-dot span {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--yl-yellow);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 0.16rem 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.page-dot:hover span {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.page-dot.is-active {
+  background: var(--yl-yellow);
+  transform: scale(1.32);
+}
+
+/* Spread Layout for Block 2 (Routes + Radio side-by-side 5:5) */
+.routes-radio-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2vw, 1.65rem);
+  align-items: stretch;
+}
+
+.spread-routes-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.3vh, 1rem);
+  min-width: 0;
+}
+
+.spread-routes-col .guide-routes-grid {
+  grid-template-columns: 1fr;
+  gap: clamp(0.65rem, 1.3vh, 0.95rem);
+}
+
+.spread-routes-col .guide-route-card {
+  flex-direction: row;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.spread-routes-col .guide-route-img-wrap {
+  width: clamp(130px, 13.5vw, 175px);
+  flex-shrink: 0;
+  aspect-ratio: auto;
+  border-bottom: none;
+  border-right: 3px solid var(--ink);
+}
+
+.spread-routes-col .guide-tape-tag {
+  top: 0.55rem;
+  left: 0.55rem;
+  font-size: 0.72rem;
+  padding: 0.18rem 0.55rem;
+}
+
+.spread-routes-col .guide-mascot {
+  width: clamp(58px, 6.2vw, 76px);
+  right: 0.25rem;
+}
+
+.spread-routes-col .guide-route-content {
+  padding: clamp(0.7rem, 1.35vh, 1rem) clamp(0.85rem, 1.4vw, 1.15rem);
+  min-width: 0;
+}
+
+.guide-route-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.spread-routes-col .guide-route-content h3 {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.9vh, 1.28rem);
+}
+
+.spread-routes-col .guide-route-path {
+  margin: 0;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+}
+
+.spread-routes-col .guide-route-content p {
+  margin: 0 0 0.45rem;
+  font-size: clamp(0.73rem, 1.18vh, 0.86rem);
+  line-height: 1.48;
+}
+
+.spread-routes-col .btn-try-route {
+  font-size: 0.76rem;
+  padding: 0.3rem 0.8rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.spread-routes-col .trivia-box {
+  margin: 0;
+  padding: clamp(0.5rem, 1vh, 0.85rem) clamp(0.85rem, 1.3vw, 1.15rem);
+  gap: 0.85rem;
+  border-radius: 15px;
+}
+
+.spread-routes-col .trivia-stamp {
+  width: clamp(48px, 6vh, 62px);
+  height: clamp(48px, 6vh, 62px);
+}
+
+.spread-routes-col .trivia-stamp strong {
+  font-size: clamp(0.9rem, 1.5vh, 1.12rem);
+}
+
+.spread-routes-col .trivia-body p {
+  font-size: clamp(0.74rem, 1.2vh, 0.86rem);
+  line-height: 1.46;
+}
+
+/* Integrated Compact Footer Bar inside Final Page */
+.section-credits .site-footer {
+  margin-top: auto;
+  padding: clamp(0.65rem, 1.3vh, 1rem) 0;
+  border-top: 4px solid var(--ink);
+}
+
+.footer-left-group {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.section-credits .footer-crew-strip {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+  gap: 0.35rem;
+  justify-content: flex-start;
+}
+
+.section-credits .footer-crew-strip img {
+  height: clamp(34px, 4.6vh, 50px);
+}
+
+/* ==========================================================================
+   Strict 100svh Single-Screen Framing on Desktop / Laptop Viewports
+   ========================================================================== */
+@media (min-width: 961px) and (min-height: 620px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+
+  .container {
+    width: min(1220px, 90vw);
+  }
+
+  /* Compact Sticky Nav so it eats minimal vertical height */
+  .sticky-nav {
+    padding: 0.45rem 1.25rem;
+  }
+
+  .sticky-nav-inner {
+    padding: 0.32rem 0.75rem 0.32rem 0.55rem;
+  }
+
+  .nav-brand-mascot {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-cta-btn {
+    padding: 0.36rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  /* ---------- STAGE 1: HERO (Strictly 100svh, zero scroll) ---------- */
+  .stage-hero {
+    height: 100svh;
+    max-height: 100svh;
+    min-height: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: clamp(0.75rem, 1.8vh, 1.4rem) clamp(1.5rem, 4vw, 3rem) clamp(0.65rem, 1.5vh, 1.15rem);
+  }
+
+  .xhj-poster-stamp {
+    width: clamp(60px, 8.8vh, 96px);
+    height: clamp(60px, 8.8vh, 96px);
+  }
+
+  .hero-poster-stage {
+    margin: 0 auto;
+    gap: 1rem;
+  }
+
+  .poster-word-imagine {
+    font-size: clamp(2rem, 5.2vh, 4.4rem);
+  }
+
+  .poster-fm-sticker {
+    margin-bottom: 0.3rem;
+    font-size: 0.74rem;
+    padding: 0.22rem 0.65rem;
+  }
+
+  .hero-title {
+    margin-top: 0.15rem;
+  }
+
+  .hero-title-sub {
+    font-size: clamp(1.25rem, 3.1vh, 2.55rem);
+  }
+
+  .hero-title-giant {
+    font-size: clamp(2.45rem, 6.8vh, 5.4rem);
+  }
+
+  .poster-tape-stack {
+    margin: clamp(0.65rem, 1.5vh, 1.15rem) 0 clamp(0.75rem, 1.8vh, 1.3rem);
+    gap: 0.65rem;
+  }
+
+  .poster-tape {
+    font-size: clamp(0.84rem, 1.55vh, 1.08rem);
+    padding: clamp(0.32rem, 0.75vh, 0.48rem) clamp(0.9rem, 1.4vw, 1.2rem);
+  }
+
+  .btn-primary-hero {
+    font-size: clamp(0.94rem, 1.7vh, 1.15rem);
+    padding: clamp(0.65rem, 1.35vh, 0.95rem) clamp(1.5rem, 2.4vw, 2.1rem);
+  }
+
+  .floating-sticker {
+    width: clamp(82px, 11.5vh, 132px);
+  }
+
+  .hero-crosswalk-zone {
+    margin: 0 calc(clamp(1.5rem, 4vw, 3rem) * -1) 0;
+    padding: clamp(0.45rem, 1.2vh, 0.9rem) clamp(1.5rem, 4vw, 3rem) 0.25rem;
+  }
+
+  .crosswalk-stripes {
+    height: clamp(48px, 8.8vh, 102px);
+  }
+
+  .animal-boar img { height: clamp(68px, 13.5vh, 148px); }
+  .animal-pangolin img { height: clamp(78px, 15.5vh, 168px); }
+  .animal-deer img { height: clamp(88px, 17.5vh, 192px); }
+  .animal-dog img { height: clamp(86px, 17vh, 186px); }
+
+  .hero-bottombar {
+    padding-top: 0.15rem;
+  }
+
+  .hero-skip-link {
+    padding: 0.36rem 0.9rem;
+    font-size: 0.84rem;
+  }
+
+  /* ---------- STAGE 2: ROUTE SELECTION (Strictly 100svh, zero scroll) ---------- */
+  .stage-routes {
+    height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+  }
+
+  .routes-container {
+    height: 100%;
+    max-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(0.9rem, 2.2vh, 1.75rem) 0;
+  }
+
+  .routes-header {
+    margin-bottom: clamp(0.85rem, 2.2vh, 1.5rem);
+  }
+
+  .routes-title {
+    font-size: clamp(1.55rem, 3.4vh, 2.45rem);
+  }
+
+  .routes-subtitle {
+    margin-top: 0.3rem;
+    font-size: clamp(0.84rem, 1.45vh, 0.96rem);
+  }
+
+  .route-cards-grid {
+    gap: clamp(1.1rem, 2vw, 1.75rem);
+    align-items: stretch;
+  }
+
+  .route-card-media {
+    aspect-ratio: auto;
+    height: clamp(132px, 24vh, 235px);
+  }
+
+  .route-card-mascot {
+    width: clamp(72px, 10.5vh, 112px);
+  }
+
+  .route-card-body {
+    padding: clamp(0.85rem, 1.8vh, 1.4rem) clamp(1.1rem, 1.8vw, 1.5rem);
+    gap: clamp(0.5rem, 1.15vh, 0.85rem);
+  }
+
+  .route-card-name {
+    font-size: clamp(1.28rem, 2.4vh, 1.62rem);
+    margin-bottom: 0.35rem;
+  }
+
+  .route-path-pill {
+    padding: 0.26rem 0.65rem;
+    font-size: clamp(0.76rem, 1.25vh, 0.86rem);
+  }
+
+  .route-tags span {
+    font-size: 0.76rem;
+    padding: 0.16rem 0.58rem;
+  }
+
+  .route-preview-text {
+    font-size: clamp(0.82rem, 1.45vh, 0.94rem);
+    line-height: 1.58;
+  }
+
+  .btn-select-route {
+    margin-top: 0.15rem;
+    padding: clamp(0.62rem, 1.3vh, 0.88rem) 1.1rem;
+    font-size: clamp(0.9rem, 1.55vh, 1rem);
+  }
+
+  /* ---------- STAGE 3: END OVERLAY FIT ---------- */
+  .end-card {
+    max-height: 90svh;
+    padding: clamp(1.4rem, 2.8vh, 2rem) clamp(1.5rem, 3vw, 2.2rem);
+  }
+
+  .end-mascot {
+    width: clamp(82px, 12vh, 118px);
+    margin: -52px auto 0.25rem;
+  }
+
+  .end-subtitle {
+    margin: 0.5rem 0 1.2rem;
+  }
+
+  .btn-end-primary,
+  .btn-end-secondary,
+  .btn-end-tertiary {
+    padding: clamp(0.65rem, 1.25vh, 0.88rem) 1.1rem;
+  }
+
+  /* ---------- STAGE 4: EVERY SECTION STRICTLY 100svh ---------- */
+  .post-section {
+    height: 100svh;
+    max-height: 100svh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(3.6rem, 7vh, 4.6rem) 0 clamp(0.85rem, 2vh, 1.5rem);
+  }
+
+  .section-credits {
+    justify-content: space-between;
+    padding-bottom: 0;
+  }
+
+  .section-page-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .section-header-with-mascot {
+    margin-bottom: clamp(0.7rem, 1.8vh, 1.45rem);
+    align-items: center;
+  }
+
+  .poster-black-pill {
+    font-size: 0.72rem;
+    padding: 0.22rem 0.78rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.45rem, 3.1vh, 2.35rem);
+    line-height: 1.18;
+  }
+
+  .section-header-mascot {
+    width: clamp(62px, 9.2vh, 108px);
+  }
+
+  /* ----- Block 1: Concept + Balance Rig + 3 Imagery Cards in 100svh ----- */
+  .concept-grid {
+    gap: clamp(1rem, 2vw, 2rem);
+    align-items: stretch;
+  }
+
+  .poster-paper-box {
+    padding: clamp(0.75rem, 1.5vh, 1.2rem) clamp(1rem, 1.8vw, 1.4rem);
+    margin-bottom: clamp(0.65rem, 1.3vh, 1rem);
+    border-radius: 16px;
+  }
+
+  .lead-paragraph {
+    font-size: clamp(0.76rem, 1.32vh, 0.95rem);
+    line-height: 1.56;
+  }
+
+  .gameplay-cards {
+    gap: clamp(0.6rem, 1.1vw, 0.95rem);
+  }
+
+  .gameplay-card {
+    padding: clamp(0.55rem, 1.1vh, 0.95rem) clamp(0.8rem, 1.3vw, 1.1rem);
+    border-radius: 14px;
+  }
+
+  .gameplay-num {
+    margin-bottom: 0.22rem;
+    font-size: 0.64rem;
+  }
+
+  .gameplay-card h3 {
+    font-size: clamp(0.92rem, 1.6vh, 1.1rem);
+    margin-bottom: 0.18rem;
+  }
+
+  .gameplay-card p {
+    font-size: clamp(0.74rem, 1.22vh, 0.87rem);
+    line-height: 1.46;
+  }
+
+  .device-visualizer {
+    padding: clamp(0.62rem, 1.2vh, 1.05rem);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .device-viz-header {
+    margin-bottom: 0.35rem;
+    font-size: 0.68rem;
+  }
+
+  .device-stage {
+    gap: 0.35rem;
+  }
+
+  .device-screen-preview {
+    height: clamp(62px, 10.2vh, 118px);
+  }
+
+  .board-rig-wrap {
+    padding: 0;
+  }
+
+  .board-rider-img {
+    height: clamp(42px, 6.8vh, 72px);
+    margin-bottom: -7px;
+  }
+
+  .board-deck {
+    height: 20px;
+  }
+
+  .board-trucks .wheel {
+    width: 18px;
+    height: 10px;
+  }
+
+  .balance-cushion {
+    height: 10px;
+  }
+
+  .balance-plinth {
+    padding: 0.16rem 0.45rem;
+    font-size: 0.56rem;
+  }
+
+  .rider-picker {
+    margin-top: 0.35rem;
+    gap: 0.3rem;
+  }
+
+  .rider-pick-btn {
+    width: clamp(30px, 4.2vh, 40px);
+    height: clamp(30px, 4.2vh, 40px);
+    padding: 2px;
+    border-radius: 8px;
+  }
+
+  .device-controls {
+    margin-top: 0.35rem;
+  }
+
+  .tilt-btn {
+    padding: 0.28rem 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  .imagery-block {
+    margin-top: clamp(0.55rem, 1.4vh, 1.35rem);
+  }
+
+  .subblock-heading {
+    margin-bottom: clamp(0.4rem, 0.9vh, 0.8rem);
+  }
+
+  .imagery-grid {
+    gap: clamp(0.75rem, 1.4vw, 1.2rem);
+  }
+
+  .imagery-card {
+    padding: clamp(0.62rem, 1.2vh, 1.1rem) clamp(0.85rem, 1.4vw, 1.2rem);
+    border-radius: 16px;
+    border-top-width: 6px;
+  }
+
+  .imagery-card-head {
+    margin-bottom: 0.25rem;
+  }
+
+  .imagery-num {
+    font-size: clamp(0.98rem, 1.7vh, 1.3rem);
+  }
+
+  .imagery-sticker {
+    top: 2.1rem;
+    right: 0.65rem;
+    width: clamp(42px, 6.2vh, 64px);
+    height: clamp(42px, 6.2vh, 64px);
+  }
+
+  .imagery-card h3 {
+    font-size: clamp(0.98rem, 1.75vh, 1.28rem);
+    margin-bottom: 0.25rem;
+    padding-right: 3.1rem;
+  }
+
+  .imagery-card p {
+    font-size: clamp(0.73rem, 1.2vh, 0.86rem);
+    line-height: 1.5;
+  }
+
+  /* ----- Block 2: Radio Deck compact inside right column ----- */
+  .routes-radio-spread .radio-deck {
+    padding: clamp(0.95rem, 1.8vh, 1.45rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 20px;
+  }
+
+  .routes-radio-spread .radio-deck-top {
+    padding-bottom: clamp(0.65rem, 1.2vh, 1rem);
+    gap: 0.75rem;
+  }
+
+  .routes-radio-spread .radio-deck-title {
+    font-size: clamp(1.05rem, 1.9vh, 1.28rem);
+  }
+
+  .routes-radio-spread .radio-dj-mascot {
+    width: clamp(48px, 6.8vh, 66px);
+  }
+
+  .routes-radio-spread .radio-dial {
+    min-width: 145px;
+  }
+
+  .routes-radio-spread .radio-now-playing {
+    padding: clamp(0.7rem, 1.4vh, 1.05rem) 0;
+    gap: 0.9rem;
+  }
+
+  .routes-radio-spread .radio-play-circle {
+    width: clamp(46px, 6.5vh, 56px);
+    height: clamp(46px, 6.5vh, 56px);
+    font-size: 1.1rem;
+  }
+
+  .routes-radio-spread .radio-now-title {
+    font-size: clamp(0.9rem, 1.55vh, 1.05rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .routes-radio-spread .radio-now-note {
+    font-size: clamp(0.75rem, 1.22vh, 0.84rem);
+    margin-bottom: 0.55rem;
+    line-height: 1.48;
+  }
+
+  .routes-radio-spread .radio-tracklist {
+    gap: clamp(0.42rem, 0.85vh, 0.6rem);
+  }
+
+  .routes-radio-spread .radio-track-item {
+    padding: clamp(0.5rem, 1vh, 0.75rem) 0.9rem;
+    border-radius: 12px;
+  }
+
+  .routes-radio-spread .track-item-title {
+    font-size: clamp(0.8rem, 1.32vh, 0.9rem);
+  }
+
+  /* ----- Block 3: Destination — 小黃間 in 100svh ----- */
+  .destination-grid {
+    gap: clamp(1.4rem, 3vw, 2.6rem);
+    align-items: center;
+  }
+
+  .destination-photo-frame img {
+    aspect-ratio: auto;
+    height: clamp(210px, 37vh, 360px);
+  }
+
+  .walk-mini-map {
+    margin-top: clamp(0.75rem, 1.5vh, 1.15rem);
+    padding: clamp(0.75rem, 1.4vh, 1.1rem) 1.15rem;
+  }
+
+  .walk-map-header {
+    margin-bottom: 0.65rem;
+  }
+
+  .dest-brand-pill {
+    margin-bottom: 0.65rem;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .dest-story {
+    margin-bottom: clamp(0.85rem, 1.6vh, 1.3rem);
+    font-size: clamp(0.84rem, 1.46vh, 0.98rem);
+    line-height: 1.72;
+  }
+
+  .shop-info-card {
+    padding: clamp(0.95rem, 1.8vh, 1.4rem) clamp(1.15rem, 1.8vw, 1.5rem);
+    border-radius: 18px;
+  }
+
+  .shop-info-heading {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .shop-info-list {
+    margin-bottom: clamp(0.85rem, 1.6vh, 1.25rem);
+    gap: clamp(0.5rem, 1vh, 0.78rem);
+  }
+
+  .shop-info-row {
+    font-size: clamp(0.82rem, 1.38vh, 0.92rem);
+  }
+
+  .signature-tags span {
+    font-size: clamp(0.74rem, 1.2vh, 0.82rem);
+    padding: 0.16rem 0.55rem;
+  }
+
+  .btn-maps-cta {
+    padding: clamp(0.65rem, 1.35vh, 0.9rem) 1.15rem;
+    font-size: clamp(0.88rem, 1.5vh, 0.98rem);
+  }
+
+  /* ----- Block 4: Timeline & Credits + Footer in 100svh ----- */
+  .bts-grid {
+    gap: clamp(1.4rem, 2.8vw, 2.6rem);
+    align-items: stretch;
+  }
+
+  .bts-col-title {
+    margin-bottom: clamp(0.55rem, 1.2vh, 1rem);
+    font-size: clamp(1.08rem, 2vh, 1.32rem);
+  }
+
+  .timeline-list {
+    gap: clamp(0.6rem, 1.3vh, 1.05rem);
+  }
+
+  .timeline-day {
+    margin-bottom: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  .timeline-card {
+    padding: clamp(0.62rem, 1.25vh, 0.95rem) clamp(0.9rem, 1.4vw, 1.2rem);
+    border-radius: 14px;
+  }
+
+  .timeline-card h4 {
+    font-size: clamp(0.9rem, 1.55vh, 1.04rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-card p,
+  .day2-sublist li {
+    font-size: clamp(0.76rem, 1.28vh, 0.88rem);
+    line-height: 1.5;
+  }
+
+  .day2-sublist {
+    margin-top: 0.35rem;
+    gap: clamp(0.32rem, 0.65vh, 0.52rem);
+  }
+
+  .credits-card {
+    padding: clamp(1rem, 2vh, 1.55rem);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .credits-list {
+    gap: clamp(0.55rem, 1.2vh, 0.9rem);
+  }
+
+  .credit-row {
+    padding-bottom: clamp(0.45rem, 0.95vh, 0.78rem);
+  }
+
+  .credit-row dd {
+    font-size: clamp(0.92rem, 1.6vh, 1.05rem);
+  }
+
+  .special-thanks {
+    margin-top: clamp(0.65rem, 1.3vh, 1.05rem);
+    padding: clamp(0.65rem, 1.25vh, 0.9rem) 0.95rem;
+  }
+
+  .special-thanks p {
+    font-size: clamp(0.8rem, 1.32vh, 0.9rem);
+  }
+}
+
+/* Mobile & Tablet: stack cleanly without clipping */
+@media (max-width: 960px) {
+  .page-dots {
+    display: none;
+  }
+
+  .routes-radio-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .spread-routes-col .guide-route-card {
+    flex-direction: column;
+  }
+
+  .spread-routes-col .guide-route-img-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-right: none;
+    border-bottom: 3px solid var(--ink);
+  }
+}
+
+
+/* ==========================================================================
+   Map-Style Route Selection & Clean Concept Grid Refinements
+   ========================================================================== */
+
+/* Hero CTA breathing space after removing tape buttons */
+.hero-actions {
+  margin-top: clamp(1rem, 2.4vh, 1.85rem);
+}
+
+/* Stage 2 Original Poster Speckled Backdrop */
+.routes-backdrop {
+  background-color: var(--poster-orange);
+  background-image:
+    radial-gradient(var(--poster-orange-speck) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 36px 36px, 24px 24px;
+}
+
+/* Interactive Hengchun Illustrated Skate Map Board */
+.hengchun-map-board {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3.5px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+  padding: clamp(1.35rem, 2.5vh, 1.75rem) clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.1rem, 2vh, 1.45rem);
+  margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.map-meta-tl,
+.map-meta-bl {
+  position: absolute;
+  left: 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.map-meta-tl {
+  top: 0.42rem;
+}
+
+.map-meta-bl {
+  bottom: 0.38rem;
+}
+
+.map-meta-tr {
+  position: absolute;
+  top: 0.38rem;
+  right: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.map-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.map-legend-item i {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 3.5px dashed currentColor;
+}
+
+.legend-a { color: var(--pangolin-teal); }
+.legend-b { color: var(--poster-orange-deep); }
+
+.hengchun-map-svg {
+  width: 100%;
+  height: clamp(102px, 18vh, 165px);
+  display: block;
+}
+
+/* Interactive Route Paths on Map */
+.map-route-group {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.map-path-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 28;
+}
+
+.map-path-base {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.22;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+.map-path-base.path-a { stroke: var(--pangolin-teal); }
+.map-path-base.path-b { stroke: var(--poster-orange); }
+
+.map-path-dash {
+  fill: none;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 9;
+  transition: stroke-width 0.25s ease;
+}
+
+.map-path-dash.path-a { stroke: var(--pangolin-teal); }
+.map-path-dash.path-b { stroke: var(--poster-orange); }
+
+.map-pin-node {
+  transition: transform 0.25s var(--ease-bounce);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Hover / Highlight State Synced Between Map and Route Cards */
+.hengchun-map-board[data-highlight="A"] .map-route-group[data-map-route="B"],
+.hengchun-map-board[data-highlight="B"] .map-route-group[data-map-route="A"] {
+  opacity: 0.34;
+}
+
+.hengchun-map-board[data-highlight="A"] .map-route-group[data-map-route="A"] .map-path-base,
+.hengchun-map-board[data-highlight="B"] .map-route-group[data-map-route="B"] .map-path-base,
+.map-route-group:hover .map-path-base {
+  opacity: 0.45;
+  stroke-width: 14;
+}
+
+.hengchun-map-board[data-highlight="A"] .map-route-group[data-map-route="A"] .map-path-dash,
+.hengchun-map-board[data-highlight="B"] .map-route-group[data-map-route="B"] .map-path-dash,
+.map-route-group:hover .map-path-dash {
+  stroke-width: 7;
+  animation: mapDashMarch 0.8s linear infinite;
+}
+
+.hengchun-map-board[data-highlight="A"] .map-route-group[data-map-route="A"] .map-pin-node,
+.hengchun-map-board[data-highlight="B"] .map-route-group[data-map-route="B"] .map-pin-node,
+.map-route-group:hover .map-pin-node {
+  transform: scale(1.08);
+}
+
+@keyframes mapDashMarch {
+  to { stroke-dashoffset: -42; }
+}
+
+/* Route Card Color Swatch Matching Map Dashed Line */
+.route-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.route-line-swatch {
+  flex: 1;
+  max-width: 96px;
+  height: 0;
+  border-top: 4px dashed var(--ink);
+  border-radius: 999px;
+}
+
+.swatch-a { border-color: var(--pangolin-teal); }
+.swatch-b { border-color: var(--poster-orange); }
+
+/* Stage 2 Desktop 100svh Fit With Map Included */
+@media (min-width: 961px) and (min-height: 620px) {
+  .routes-container {
+    padding: clamp(0.65rem, 1.5vh, 1.25rem) 0;
+  }
+
+  .routes-header {
+    margin-bottom: clamp(0.55rem, 1.4vh, 1rem);
+  }
+
+  .routes-title {
+    font-size: clamp(1.38rem, 2.9vh, 2.15rem);
+  }
+
+  .routes-subtitle {
+    margin-top: 0.18rem;
+    font-size: clamp(0.78rem, 1.32vh, 0.92rem);
+  }
+
+  .route-card-media {
+    height: clamp(94px, 16vh, 168px);
+  }
+
+  .route-card-mascot {
+    width: clamp(62px, 9vh, 96px);
+  }
+
+  .route-card-body {
+    padding: clamp(0.68rem, 1.4vh, 1.15rem) clamp(1rem, 1.6vw, 1.35rem);
+    gap: clamp(0.38rem, 0.85vh, 0.65rem);
+  }
+
+  .route-card-name {
+    font-size: clamp(1.15rem, 2.1vh, 1.48rem);
+    margin-bottom: 0.2rem;
+  }
+
+  .route-preview-text {
+    font-size: clamp(0.78rem, 1.32vh, 0.9rem);
+    line-height: 1.5;
+  }
+
+  /* Clean Block 1 Layout Without Balance Rig */
+  .concept-grid-clean {
+    grid-template-columns: 1.32fr 0.88fr;
+    gap: clamp(1.1rem, 2.2vw, 2rem);
+    align-items: stretch;
+  }
+
+  .concept-grid-clean .poster-paper-box {
+    height: 100%;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: clamp(1rem, 2.2vh, 1.65rem) clamp(1.25rem, 2.2vw, 1.85rem);
+  }
+
+  .concept-grid-clean .lead-paragraph {
+    font-size: clamp(0.86rem, 1.58vh, 1.04rem);
+    line-height: 1.78;
+  }
+
+  .gameplay-cards-stack {
+    grid-template-columns: 1fr;
+    height: 100%;
+    gap: clamp(0.7rem, 1.4vh, 1.1rem);
+  }
+
+  .gameplay-cards-stack .gameplay-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(0.85rem, 1.7vh, 1.3rem) clamp(1rem, 1.6vw, 1.35rem);
+  }
+
+  .gameplay-cards-stack .gameplay-card h3 {
+    font-size: clamp(1.02rem, 1.85vh, 1.22rem);
+    margin-bottom: 0.28rem;
+  }
+
+  .gameplay-cards-stack .gameplay-card p {
+    font-size: clamp(0.82rem, 1.42vh, 0.94rem);
+    line-height: 1.56;
+  }
+
+  /* More breathing room for Block 1's 3 imagery cards now */
+  .imagery-block {
+    margin-top: clamp(1rem, 2.4vh, 1.85rem);
+  }
+
+  .imagery-card {
+    padding: clamp(0.85rem, 1.8vh, 1.35rem) clamp(1rem, 1.6vw, 1.35rem);
+  }
+
+  .imagery-card p {
+    font-size: clamp(0.8rem, 1.36vh, 0.92rem);
+    line-height: 1.62;
+  }
+}
+
+@media (max-width: 680px) {
+  .map-meta-tr,
+  .map-meta-bl {
+    display: none;
+  }
+
+  .hengchun-map-svg {
+    height: 120px;
+  }
+}
+
+
+/* ==========================================================================
+   Hero Oversized Poster Typography & Inline Map-Card Route Styling
+   ========================================================================== */
+
+/* 1. Bigger, bolder Hero title & CTA (zero overlap with FM 104.8 pill) */
+.poster-kicker-row {
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(0.45rem, 1.2vh, 0.9rem);
+}
+
+.poster-fm-sticker {
+  margin-bottom: 0;
+  transform: rotate(2.5deg) translateY(-6px);
+  font-size: clamp(0.82rem, 1.45vh, 0.96rem);
+  padding: 0.34rem 0.9rem;
+}
+
+@media (min-width: 961px) and (min-height: 620px) {
+  .poster-word-imagine {
+    font-size: clamp(3rem, 7.6vh, 5.8rem);
+    line-height: 0.94;
+  }
+
+  .hero-title {
+    margin-top: clamp(0.3rem, 0.9vh, 0.7rem);
+    transform: rotate(-3.5deg);
+  }
+
+  .hero-title-sub {
+    font-size: clamp(1.9rem, 4.7vh, 3.55rem);
+    line-height: 1.14;
+  }
+
+  .hero-title-giant {
+    font-size: clamp(3.8rem, 9.8vh, 7.4rem);
+    line-height: 1.02;
+    margin-top: 0.08rem;
+  }
+
+  .hero-actions {
+    margin-top: clamp(1.25rem, 3vh, 2.2rem);
+  }
+
+  .btn-primary-hero {
+    font-size: clamp(1.28rem, 2.65vh, 1.72rem);
+    padding: clamp(0.95rem, 2.15vh, 1.38rem) clamp(2.2rem, 3.6vw, 3.3rem);
+    border-width: 4px;
+    box-shadow: 9px 9px 0 var(--ink);
+  }
+
+  .btn-primary-hero:hover {
+    box-shadow: 11px 11px 0 var(--ink);
+  }
+
+  .btn-primary-hero .btn-arrow {
+    font-size: clamp(1.45rem, 2.9vh, 1.9rem);
+  }
+
+  /* Balance crosswalk animal height so bigger Hero title + button still fit 100svh cleanly */
+  .animal-boar img { height: clamp(64px, 12.2vh, 138px); }
+  .animal-pangolin img { height: clamp(72px, 14vh, 156px); }
+  .animal-deer img { height: clamp(82px, 15.8vh, 176px); }
+  .animal-dog img { height: clamp(80px, 15.2vh, 170px); }
+}
+
+/* Mobile / narrow screens also get bolder Hero title & CTA */
+@media (max-width: 960px) {
+  .poster-word-imagine {
+    font-size: clamp(3rem, 11vw, 4.6rem);
+  }
+
+  .hero-title-sub {
+    font-size: clamp(1.75rem, 6vw, 2.8rem);
+  }
+
+  .hero-title-giant {
+    font-size: clamp(3.4rem, 13vw, 5.6rem);
+  }
+
+  .btn-primary-hero {
+    font-size: clamp(1.15rem, 4.2vw, 1.4rem);
+    padding: 1.05rem 2.2rem;
+  }
+}
+
+/* 2. Restore Clean Cream Poster Card Background for Route Selection */
+.route-select-card {
+  background-color: var(--cream-card);
+  background-image: none;
+}
+
+.route-card-name {
+  margin: 0 0 0.45rem;
+}
+
+.route-coord-tag {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.9rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.8);
+  color: var(--yl-yellow);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+}
+
+.route-map-compass {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.card-inline-map {
+  margin-top: 0.45rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--ink);
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(rgba(20, 20, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+  padding: 0.2rem 0.35rem;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.card-map-svg {
+  width: 100%;
+  height: clamp(66px, 10.5vh, 92px);
+  display: block;
+}
+
+.card-map-base {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.22;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+.card-map-base.path-a { stroke: var(--pangolin-teal); }
+.card-map-base.path-b { stroke: var(--poster-orange); }
+
+.card-map-dash {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 7;
+  transition: stroke-width 0.25s ease;
+}
+
+.card-map-dash.path-a { stroke: var(--pangolin-teal); }
+.card-map-dash.path-b { stroke: var(--poster-orange); }
+
+.card-map-mid {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-bounce);
+}
+
+/* Hovering a route card animates its embedded illustrated map! */
+.route-select-card:hover .card-map-base {
+  opacity: 0.42;
+  stroke-width: 11;
+}
+
+.route-select-card:hover .card-map-dash {
+  stroke-width: 5.5;
+  animation: mapDashMarch 0.85s linear infinite;
+}
+
+.route-select-card:hover .card-map-mid {
+  transform: scale(1.07);
+}
+
+/* Reclaim generous card image height in Stage 2 now that map lives inside cards */
+@media (min-width: 961px) and (min-height: 620px) {
+  .routes-header {
+    margin-bottom: clamp(0.85rem, 2vh, 1.45rem);
+  }
+
+  .routes-title {
+    font-size: clamp(1.6rem, 3.4vh, 2.45rem);
+  }
+
+  .route-card-media {
+    height: clamp(132px, 23vh, 225px);
+  }
+
+  .route-card-mascot {
+    width: clamp(74px, 11vh, 112px);
+  }
+
+  .route-card-body {
+    padding: clamp(0.85rem, 1.8vh, 1.35rem) clamp(1.1rem, 1.8vw, 1.5rem);
+    gap: clamp(0.5rem, 1.1vh, 0.85rem);
+  }
+
+  .route-card-name {
+    font-size: clamp(1.28rem, 2.4vh, 1.62rem);
+    margin-bottom: 0;
+  }
+
+  .route-preview-text {
+    font-size: clamp(0.82rem, 1.42vh, 0.94rem);
+    line-height: 1.56;
+  }
+}
+
+
+/* ==========================================================================
+   Oversized Flat Poster Typography（全站標題與副標至少 1.5× 放大・完全無文字陰影）
+   ========================================================================== */
+
+/* 全面移除所有標題與副標的文字陰影，還原海報純淨俐落的平面印刷質感 */
+h1, h2, h3, h4,
+.text-poster-white,
+.routes-title,
+.routes-subtitle,
+.section-title,
+.poster-word-imagine,
+.hero-title-sub,
+.hero-title-giant,
+.bts-col-title {
+  text-shadow: none !important;
+}
+
+/* 內文維持清晰可讀且柔和，與超大純色標題拉開強烈反差 */
+.lead-paragraph,
+.gameplay-card p,
+.imagery-card p,
+.route-preview-text,
+.guide-route-content p,
+.dest-story,
+.timeline-card p,
+.day2-sublist li {
+  color: #46403B;
+}
+
+/* ---------- 桌機／筆電 100svh 單頁版面：1.5× 超大無陰影海報字級 ---------- */
+@media (min-width: 961px) and (min-height: 620px) {
+  /* 階段一：首頁海報超大主標與按鈕 */
+  .hero-poster-stage {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .poster-kicker-row {
+    gap: 1.4rem;
+    margin-bottom: clamp(0.15rem, 0.5vh, 0.4rem);
+  }
+
+  .poster-word-imagine {
+    font-size: clamp(4.2rem, min(7.2vw, 11.4vh), 8.6rem);
+    line-height: 0.9;
+  }
+
+  .poster-fm-sticker {
+    font-size: clamp(1rem, min(1.5vw, 2vh), 1.28rem);
+    padding: 0.36rem 1.05rem;
+    transform: rotate(2.5deg) translateY(-10px);
+  }
+
+  .hero-title {
+    margin-top: clamp(0.1rem, 0.4vh, 0.35rem);
+    transform: rotate(-3deg);
+  }
+
+  .hero-title-sub {
+    font-size: clamp(2.6rem, min(5vw, 7.2vh), 5.4rem);
+    line-height: 1.08;
+    white-space: nowrap;
+  }
+
+  .hero-title-giant {
+    font-size: clamp(5.4rem, min(10vw, 15.2vh), 11.2rem);
+    line-height: 0.95;
+    margin-top: 0.02rem;
+  }
+
+  .hero-actions {
+    margin-top: clamp(0.85rem, 2vh, 1.55rem);
+  }
+
+  .btn-primary-hero {
+    font-size: clamp(1.65rem, min(2.6vw, 3.6vh), 2.35rem);
+    padding: clamp(0.95rem, 2.1vh, 1.4rem) clamp(2.5rem, 4vw, 3.8rem);
+  }
+
+  .btn-primary-hero .btn-arrow {
+    font-size: clamp(1.8rem, 3.8vh, 2.5rem);
+  }
+
+  .floating-sticker {
+    width: clamp(72px, 10vh, 118px);
+  }
+
+  /* 收斂斑馬線高度以完整容納 1.5× 巨型標題在單一螢幕內 */
+  .hero-crosswalk-zone {
+    padding-top: 0.15rem;
+  }
+
+  .crosswalk-stripes {
+    height: clamp(36px, 6.5vh, 76px);
+  }
+
+  .animal-boar img { height: clamp(50px, 9.5vh, 112px); }
+  .animal-pangolin img { height: clamp(58px, 11vh, 128px); }
+  .animal-deer img { height: clamp(66px, 12.5vh, 146px); }
+  .animal-dog img { height: clamp(64px, 12vh, 140px); }
+
+  /* 階段二：路線選擇頁 1.5× 大標題與大副標 */
+  .routes-header {
+    margin-bottom: clamp(0.55rem, 1.4vh, 1.15rem);
+  }
+
+  .section-kicker {
+    font-size: clamp(0.95rem, min(1.4vw, 1.9vh), 1.2rem);
+    padding: 0.28rem 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .routes-title {
+    font-size: clamp(2.7rem, min(4.6vw, 6.6vh), 4.5rem);
+    line-height: 1.08;
+  }
+
+  .routes-subtitle {
+    margin-top: 0.35rem;
+    font-size: clamp(1.18rem, min(1.9vw, 2.5vh), 1.55rem);
+    font-weight: 900;
+    color: var(--white);
+  }
+
+  .route-card-media {
+    height: clamp(106px, 18.5vh, 190px);
+  }
+
+  .route-card-name {
+    font-size: clamp(2.1rem, min(3vw, 4.2vh), 3rem);
+    line-height: 1.12;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .route-path-pill {
+    font-size: clamp(0.9rem, 1.55vh, 1.05rem);
+    font-weight: 900;
+  }
+
+  /* 階段三：播畢浮層 1.5× 大標 */
+  .end-title {
+    font-size: clamp(2.15rem, min(3.4vw, 4.6vh), 3.1rem);
+  }
+
+  .end-subtitle {
+    font-size: clamp(1.08rem, 1.9vh, 1.28rem);
+  }
+
+  /* 階段四：每一頁主標、副標條與次標題 1.5× 放大 */
+  .section-header-with-mascot {
+    margin-bottom: clamp(0.45rem, 1.2vh, 1rem);
+  }
+
+  .poster-black-pill {
+    font-size: clamp(0.96rem, min(1.45vw, 1.95vh), 1.22rem);
+    padding: 0.26rem 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.55rem, min(4.2vw, 6vh), 4.35rem);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+  }
+
+  .section-header-mascot {
+    width: clamp(54px, 8vh, 92px);
+  }
+
+  /* 區塊 1：裝置介紹頁次標題 */
+  .gameplay-cards-stack .gameplay-card h3 {
+    font-size: clamp(1.65rem, min(2.4vw, 3.3vh), 2.3rem);
+    line-height: 1.14;
+    color: var(--ink);
+  }
+
+  .imagery-card h3 {
+    font-size: clamp(1.75rem, min(2.5vw, 3.5vh), 2.45rem);
+    line-height: 1.14;
+    color: var(--ink);
+  }
+
+  .imagery-tag {
+    font-size: clamp(0.9rem, 1.6vh, 1.08rem);
+  }
+
+  .imagery-num {
+    font-size: clamp(1.45rem, 2.5vh, 1.95rem);
+  }
+
+  /* 區塊 2：雙路線與電台點播機標題 */
+  .spread-routes-col .guide-route-content h3 {
+    font-size: clamp(1.75rem, min(2.4vw, 3.4vh), 2.35rem);
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  .spread-routes-col .guide-route-path {
+    font-size: clamp(0.82rem, 1.38vh, 0.95rem);
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .routes-radio-spread .radio-deck-title {
+    font-size: clamp(1.7rem, min(2.35vw, 3.3vh), 2.3rem);
+    line-height: 1.14;
+  }
+
+  .routes-radio-spread .radio-now-title {
+    font-size: clamp(1.15rem, 2.05vh, 1.4rem);
+    color: var(--yl-yellow);
+  }
+
+  /* 區塊 3：小黃間頁副標與資訊標題 */
+  .dest-brand-pill {
+    font-size: clamp(1.35rem, min(2vw, 2.7vh), 1.82rem);
+    padding: 0.36rem 1.1rem;
+  }
+
+  .destination-photo-frame img {
+    height: clamp(178px, 31vh, 315px);
+  }
+
+  .destination-photo-tag strong {
+    font-size: clamp(1.12rem, 2vh, 1.35rem);
+  }
+
+  .shop-info-heading {
+    font-size: clamp(0.96rem, 1.65vh, 1.14rem);
+    color: var(--ink);
+  }
+
+  /* 區塊 4：三天共創與團隊名單副標 */
+  .bts-col-title {
+    font-size: clamp(1.8rem, min(2.6vw, 3.6vh), 2.45rem);
+    line-height: 1.12;
+    margin-bottom: clamp(0.35rem, 0.85vh, 0.7rem);
+  }
+
+  .timeline-card h4 {
+    font-size: clamp(1.4rem, min(2vw, 2.7vh), 1.85rem);
+    line-height: 1.18;
+    color: var(--ink);
+  }
+
+  .timeline-day {
+    font-size: clamp(0.86rem, 1.48vh, 1.02rem);
+  }
+
+  .credit-row dt {
+    font-size: clamp(0.88rem, 1.5vh, 1rem);
+  }
+
+  .credit-row dd {
+    font-size: clamp(1.22rem, 2.2vh, 1.52rem);
+  }
+}
+
+/* ---------- 手機／窄螢幕：1.5× 放大無陰影 ---------- */
+@media (max-width: 960px) {
+  .poster-word-imagine {
+    font-size: clamp(4.2rem, 16vw, 6.8rem);
+  }
+
+  .hero-title-sub {
+    font-size: clamp(2.4rem, 8.8vw, 4rem);
+  }
+
+  .hero-title-giant {
+    font-size: clamp(4.8rem, 18vw, 8.2rem);
+  }
+
+  .btn-primary-hero {
+    font-size: clamp(1.45rem, 5.4vw, 1.9rem);
+    padding: 1.15rem 2.6rem;
+  }
+
+  .routes-title,
+  .section-title {
+    font-size: clamp(2.55rem, 9.2vw, 3.8rem);
+    line-height: 1.12;
+  }
+
+  .routes-subtitle {
+    font-size: clamp(1.18rem, 4.4vw, 1.45rem);
+    font-weight: 900;
+    color: var(--white);
+  }
+
+  .route-card-name,
+  .gameplay-card h3,
+  .imagery-card h3,
+  .guide-route-content h3,
+  .radio-deck-title,
+  .bts-col-title {
+    font-size: clamp(1.85rem, 6.5vw, 2.4rem);
+  }
+
+  .timeline-card h4 {
+    font-size: clamp(1.42rem, 5vw, 1.75rem);
+  }
+}
+
+
+/* ==========================================================================
+   Fix: Single-Line Section Titles & Clean Horizontal Walking Distance Card
+   ========================================================================== */
+
+/* 解除原本 780px 寬度限制，讓大標題完整展開不產生單字斷行 */
+.section-header {
+  max-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 961px) {
+  .section-title {
+    white-space: nowrap;
+    font-size: clamp(2rem, min(3.55vw, 5.6vh), 3.85rem);
+    line-height: 1.12;
+  }
+}
+
+/* 修正「恆春老街散步半徑」三站點橫向對齊排版，不再斷字或掉行 */
+.walk-map-nodes {
+  display: grid;
+  grid-template-columns: auto minmax(64px, 1fr) auto minmax(64px, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.walk-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.walk-node.is-dest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.walk-dest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  border: 2.5px solid var(--ink);
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.walk-dest-addr {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.walk-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  border-top: none;
+  min-width: 0;
+}
+
+.walk-badge {
+  position: static;
+  top: auto;
+  background: transparent;
+  padding: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.walk-line {
+  width: 100%;
+  height: 0;
+  border-top: 2.5px dashed var(--ink);
+}
+
+@media (max-width: 680px) {
+  .walk-map-nodes {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.55rem;
+  }
+
+  .walk-connector {
+    width: 100%;
+    max-width: 160px;
+  }
+}
+
+
+/* ==========================================================================
+   Mobile & Tablet Navigation Drawer + Complete Responsive Adaptation
+   ========================================================================== */
+
+/* Prevent accidental horizontal overflow across all touch devices */
+html,
+body {
+  overflow-x: clip;
+}
+
+.nav-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--cream);
+  padding: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.nav-menu-toggle span {
+  display: block;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+
+.nav-menu-toggle.is-open {
+  background: var(--yl-yellow);
+}
+
+.nav-menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.nav-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.mobile-nav-drawer {
+  display: none;
+  width: min(1160px, 100%);
+  margin: 0.55rem auto 0;
+  padding: 0.65rem;
+  border-radius: 18px;
+  background: var(--cream-card);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-md);
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav-drawer.is-open {
+  display: flex;
+}
+
+.mobile-nav-link {
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+  transition: background 0.16s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:active,
+.mobile-nav-link.is-active {
+  background: var(--yl-yellow);
+}
+
+/* ==========================================================================
+   TABLET ADAPTATION (681px – 1079px: iPad Portrait & Landscape)
+   ========================================================================== */
+@media (max-width: 1079px) {
+  /* 平板與手機改為順暢自然捲動，不鎖死 100svh 以避免任何內容裁切 */
+  html {
+    scroll-snap-type: none !important;
+  }
+
+  .page-dots {
+    display: none !important;
+  }
+
+  .stage-hero {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 100dvh;
+    padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem) max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .stage-routes {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    align-items: flex-start !important;
+  }
+
+  .routes-container {
+    height: auto !important;
+    max-height: none !important;
+    padding: 1.5rem 0 max(2.2rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .stage-player {
+    height: 100dvh;
+  }
+
+  .post-section {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: clamp(3.5rem, 6vw, 4.8rem) 0 !important;
+  }
+
+  .section-credits {
+    padding-bottom: 0 !important;
+  }
+
+  .section-credits .site-footer {
+    margin-top: 2.5rem;
+    padding: 1.5rem 0 max(1.75rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .section-title {
+    white-space: normal !important;
+    font-size: clamp(2.1rem, 4.6vw, 3.1rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  .hero-title-sub {
+    white-space: normal !important;
+  }
+
+  .hero-side-stickers {
+    display: none;
+  }
+
+  .hero-poster-stage {
+    grid-template-columns: 1fr !important;
+    margin: auto 0;
+    padding: 1.25rem 0 0.75rem;
+  }
+
+  /* 平板顯示漢堡選單按鈕（直向平板與手機） */
+  .nav-links {
+    display: none;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+  }
+
+  /* 平板雙欄路線與電台改為上下對開，資訊更舒展好讀 */
+  .routes-radio-spread {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .spread-routes-col .guide-routes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+  }
+
+  .spread-routes-col .guide-route-card {
+    flex-direction: column !important;
+  }
+
+  .spread-routes-col .guide-route-img-wrap {
+    width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    border-right: none !important;
+    border-bottom: 3px solid var(--ink) !important;
+  }
+
+  .spread-routes-col .guide-route-content p {
+    font-size: 0.94rem !important;
+    line-height: 1.75 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .spread-routes-col .btn-try-route {
+    font-size: 0.9rem !important;
+    padding: 0.58rem 1.15rem !important;
+  }
+
+  .spread-routes-col .trivia-box {
+    padding: 1.15rem 1.35rem !important;
+  }
+
+  .spread-routes-col .trivia-body p {
+    font-size: 0.94rem !important;
+    line-height: 1.65 !important;
+  }
+
+  .destination-photo-frame img {
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+}
+
+/* Tablet Portrait (681px – 900px) specific grid polish */
+@media (min-width: 681px) and (max-width: 1079px) {
+  .container {
+    width: min(960px, 90vw);
+  }
+
+  /* Hero on Tablet */
+  .poster-word-imagine {
+    font-size: clamp(3.8rem, 8.5vw, 5.8rem) !important;
+  }
+
+  .hero-title-sub {
+    font-size: clamp(2.15rem, 4.8vw, 3.4rem) !important;
+  }
+
+  .hero-title-giant {
+    font-size: clamp(4.6rem, 11vw, 7.2rem) !important;
+  }
+
+  .btn-primary-hero {
+    font-size: 1.4rem !important;
+    padding: 1.05rem 2.5rem !important;
+  }
+
+  .animal-boar img { height: clamp(82px, 13vw, 132px) !important; }
+  .animal-pangolin img { height: clamp(92px, 15vw, 150px) !important; }
+  .animal-deer img { height: clamp(104px, 16.5vw, 168px) !important; }
+  .animal-dog img { height: clamp(100px, 16vw, 164px) !important; }
+
+  /* Stage 2: 2 cards side-by-side on iPad! */
+  .route-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.35rem !important;
+  }
+
+  .route-card-media {
+    height: 195px !important;
+  }
+
+  .routes-title {
+    font-size: clamp(2.2rem, 4.6vw, 3.1rem) !important;
+  }
+
+  .route-card-name {
+    font-size: clamp(1.65rem, 3vw, 2.15rem) !important;
+  }
+
+  /* Block 1 on Tablet: 2-col top + 3-col imagery cards */
+  .concept-grid-clean {
+    grid-template-columns: 1.2fr 0.85fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .imagery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.15rem !important;
+  }
+
+  .imagery-card h3 {
+    font-size: 1.45rem !important;
+  }
+
+  .imagery-sticker {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* Portrait Tablet (681px – 880px): stack heavy 2-col grids cleanly */
+@media (min-width: 681px) and (max-width: 880px) {
+  .destination-grid,
+  .bts-grid,
+  .concept-grid-clean {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gameplay-cards-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE ADAPTATION (<= 680px: iPhone & Android Phones)
+   ========================================================================== */
+@media (max-width: 680px) {
+  .container {
+    width: 92vw;
+  }
+
+  /* Sticky Nav compact mobile pill */
+  .sticky-nav {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .sticky-nav-inner {
+    padding: 0.36rem 0.55rem;
+    gap: 0.45rem;
+  }
+
+  .nav-brand-en {
+    display: none;
+  }
+
+  .nav-brand-zh {
+    font-size: 0.9rem;
+  }
+
+  .nav-cta-btn {
+    font-size: 0.76rem;
+    padding: 0.42rem 0.78rem;
+  }
+
+  /* ---------- STAGE 1: HERO ON MOBILE ---------- */
+  .stage-hero {
+    padding: 0.95rem 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .brand-badge {
+    padding: 0.42rem 0.8rem;
+    gap: 0.4rem;
+    max-width: calc(100% - 76px);
+  }
+
+  .brand-zh {
+    font-size: 0.88rem;
+  }
+
+  .brand-divider,
+  .brand-en {
+    display: none;
+  }
+
+  .xhj-poster-stamp {
+    width: 62px !important;
+    height: 62px !important;
+  }
+
+  .hero-poster-stage {
+    padding: 0.75rem 0 0.4rem;
+  }
+
+  .poster-kicker-row {
+    gap: 0.7rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .poster-word-imagine {
+    font-size: clamp(3rem, 13.5vw, 4.4rem) !important;
+    line-height: 0.95 !important;
+  }
+
+  .poster-fm-sticker {
+    font-size: 0.74rem !important;
+    padding: 0.24rem 0.7rem !important;
+    transform: rotate(2deg) translateY(-2px) !important;
+  }
+
+  .hero-title {
+    margin-top: 0.2rem !important;
+    transform: rotate(-2.5deg) !important;
+  }
+
+  .hero-title-sub {
+    font-size: clamp(1.55rem, 6.4vw, 2.25rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  .hero-title-giant {
+    font-size: clamp(3.5rem, 15.5vw, 5.2rem) !important;
+    line-height: 1.02 !important;
+  }
+
+  .hero-actions {
+    margin-top: 1.25rem !important;
+    width: 100%;
+  }
+
+  .btn-primary-hero {
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+    font-size: 1.16rem !important;
+    padding: 0.96rem 1.6rem !important;
+    box-shadow: 6px 6px 0 var(--ink) !important;
+  }
+
+  .hero-crosswalk-zone {
+    margin: 0.4rem -1rem 0.25rem !important;
+    padding: 0.6rem 0.5rem 0.2rem !important;
+  }
+
+  .crosswalk-stripes {
+    height: 52px !important;
+    gap: 0.65rem;
+  }
+
+  .animal-parade {
+    gap: 0.15rem;
+    justify-content: space-between;
+  }
+
+  .animal-boar img { height: clamp(60px, 16.5vw, 88px) !important; }
+  .animal-pangolin img { height: clamp(68px, 18.5vw, 98px) !important; }
+  .animal-deer img { height: clamp(78px, 21vw, 112px) !important; }
+  .animal-dog img { height: clamp(75px, 20vw, 108px) !important; }
+
+  .animal-bubble {
+    font-size: 0.68rem;
+    padding: 0.18rem 0.55rem;
+    top: -24px;
+  }
+
+  .hero-bottombar {
+    justify-content: center !important;
+    padding-top: 0.5rem;
+  }
+
+  .hero-skip-link {
+    font-size: 0.86rem;
+    padding: 0.48rem 1.05rem;
+  }
+
+  /* ---------- STAGE 2: ROUTE SELECTION ON MOBILE ---------- */
+  .routes-container {
+    width: 92vw;
+    padding: 1rem 0 max(2rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .routes-header {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.65rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .btn-ghost-back {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start !important;
+    font-size: 0.8rem;
+    padding: 0.44rem 0.85rem;
+  }
+
+  .btn-ghost-skip {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end !important;
+    font-size: 0.8rem;
+    padding: 0.44rem 0.85rem;
+  }
+
+  .routes-header-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0.35rem;
+  }
+
+  .routes-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.45rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .routes-subtitle {
+    font-size: 0.94rem !important;
+    margin-top: 0.35rem;
+  }
+
+  .route-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.35rem !important;
+  }
+
+  .route-card-media {
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  .route-card-mascot {
+    width: 82px !important;
+  }
+
+  .route-card-body {
+    padding: 1.15rem 1.2rem 1.3rem !important;
+    gap: 0.75rem !important;
+  }
+
+  .route-card-name {
+    font-size: 1.65rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+
+  .route-path-pill {
+    font-size: 0.82rem !important;
+  }
+
+  .btn-select-route {
+    min-height: 50px;
+    font-size: 1rem !important;
+  }
+
+  /* ---------- STAGE 3: END SCREEN ON MOBILE ---------- */
+  .player-end-overlay {
+    padding: 1rem;
+    overflow-y: auto;
+  }
+
+  .end-card {
+    margin-top: 2.8rem;
+    padding: 1.8rem 1.25rem 1.5rem;
+  }
+
+  .end-mascot {
+    width: 96px;
+    margin: -62px auto 0.25rem;
+  }
+
+  .end-title {
+    font-size: 1.48rem !important;
+  }
+
+  .end-subtitle {
+    font-size: 0.92rem !important;
+    margin: 0.6rem 0 1.25rem;
+  }
+
+  .btn-end-primary,
+  .btn-end-secondary,
+  .btn-end-tertiary {
+    min-height: 48px;
+    font-size: 0.94rem;
+  }
+
+  /* ---------- STAGE 4: EDITORIAL SECTIONS ON MOBILE ---------- */
+  .post-section {
+    padding: 3rem 0 !important;
+  }
+
+  .section-header-with-mascot {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .poster-black-pill {
+    font-size: 0.72rem !important;
+    padding: 0.24rem 0.72rem !important;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 7vw, 2.35rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  .section-header-mascot {
+    width: 64px !important;
+  }
+
+  /* Block 1 Mobile */
+  .concept-grid-clean,
+  .gameplay-cards-stack,
+  .imagery-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .poster-paper-box {
+    padding: 1.25rem 1.2rem;
+    margin-bottom: 0;
+  }
+
+  .lead-paragraph {
+    font-size: 0.96rem !important;
+    line-height: 1.8 !important;
+  }
+
+  .gameplay-card h3,
+  .imagery-card h3 {
+    font-size: 1.42rem !important;
+  }
+
+  .imagery-block {
+    margin-top: 2rem !important;
+  }
+
+  .imagery-sticker {
+    width: 58px !important;
+    height: 58px !important;
+    top: 2.6rem;
+  }
+
+  /* Block 2 Mobile */
+  .spread-routes-col .guide-routes-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .spread-routes-col .guide-route-content {
+    padding: 1.2rem !important;
+  }
+
+  .spread-routes-col .guide-route-content h3 {
+    font-size: 1.5rem !important;
+  }
+
+  .radio-deck {
+    padding: 1.25rem 1.1rem !important;
+  }
+
+  .radio-deck-title {
+    font-size: 1.38rem !important;
+  }
+
+  .radio-dj-mascot {
+    width: 54px;
+  }
+
+  .radio-play-circle {
+    width: 52px !important;
+    height: 52px !important;
+    font-size: 1.15rem !important;
+  }
+
+  .radio-now-title {
+    font-size: 1rem !important;
+  }
+
+  .radio-progress-bar {
+    height: 12px;
+  }
+
+  .radio-track-item {
+    padding: 0.85rem 0.9rem !important;
+    min-height: 54px;
+  }
+
+  /* Block 3 Mobile: Vertical Walking Distance Card */
+  .destination-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .walk-mini-map {
+    padding: 1.1rem 1rem !important;
+  }
+
+  .walk-map-nodes {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+    gap: 0.45rem !important;
+  }
+
+  .walk-connector {
+    flex-direction: row !important;
+    gap: 0.45rem;
+    width: auto !important;
+  }
+
+  .walk-line {
+    width: 0 !important;
+    height: 20px !important;
+    border-top: none !important;
+    border-left: 2.5px dashed var(--ink) !important;
+    order: -1;
+  }
+
+  .dest-brand-pill {
+    font-size: 1.05rem !important;
+  }
+
+  .shop-info-card {
+    padding: 1.25rem 1.15rem !important;
+  }
+
+  .btn-maps-cta {
+    min-height: 52px;
+  }
+
+  /* Block 4 & Footer Mobile */
+  .bts-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+
+  .bts-col-title {
+    font-size: 1.48rem !important;
+  }
+
+  .timeline-list {
+    padding-left: 1.15rem;
+  }
+
+  .timeline-item::before {
+    left: -1.78rem;
+  }
+
+  .timeline-card {
+    padding: 1.05rem 1.05rem;
+  }
+
+  .timeline-card h4 {
+    font-size: 1.22rem !important;
+  }
+
+  .day2-sublist li {
+    grid-template-columns: 44px 1fr;
+    gap: 0.5rem;
+  }
+
+  .credits-card {
+    padding: 1.35rem 1.2rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .footer-left-group {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .section-credits .footer-crew-strip {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .section-credits .footer-crew-strip img {
+    height: clamp(34px, 10.5vw, 48px) !important;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   Enlarged Hero Animals & Section Top-Right Corner Mascots（動物視覺放大）
+   ========================================================================== */
+
+/* ---------- Desktop (1080px+) ---------- */
+@media (min-width: 1080px) and (min-height: 620px) {
+  /* 首頁斑馬線四隻動物明顯放大 */
+  .crosswalk-stripes {
+    height: clamp(54px, 9.5vh, 106px);
+  }
+
+  .animal-boar img { height: clamp(74px, 14.5vh, 168px); }
+  .animal-pangolin img { height: clamp(86px, 16.8vh, 192px); }
+  .animal-deer img { height: clamp(98px, 19vh, 218px); }
+  .animal-dog img { height: clamp(94px, 18.4vh, 210px); }
+
+  /* 首頁右側兔子與松鼠同步放大 */
+  .floating-sticker {
+    width: clamp(106px, 14.8vh, 174px);
+  }
+
+  /* 每一頁右上角動物大幅放大（用輕微負邊距融入標題列，不撐爆單頁高度） */
+  .section-header-mascot {
+    width: clamp(108px, 15.2vh, 172px);
+    margin: -14px 0 -18px;
+  }
+}
+
+/* ---------- Tablet (681px – 1079px) ---------- */
+@media (min-width: 681px) and (max-width: 1079px) {
+  .animal-boar img { height: clamp(102px, 16vw, 156px) !important; }
+  .animal-pangolin img { height: clamp(114px, 18.5vw, 178px) !important; }
+  .animal-deer img { height: clamp(128px, 20.5vw, 200px) !important; }
+  .animal-dog img { height: clamp(124px, 19.8vw, 194px) !important; }
+
+  .section-header-mascot {
+    width: clamp(108px, 14vw, 148px) !important;
+  }
+}
+
+/* ---------- Mobile (<= 680px) ---------- */
+@media (max-width: 680px) {
+  .crosswalk-stripes {
+    height: 62px !important;
+  }
+
+  .animal-boar img { height: clamp(74px, 20.5vw, 110px) !important; }
+  .animal-pangolin img { height: clamp(84px, 23vw, 124px) !important; }
+  .animal-deer img { height: clamp(94px, 25.5vw, 138px) !important; }
+  .animal-dog img { height: clamp(90px, 24.5vw, 132px) !important; }
+
+  .section-header-mascot {
+    width: clamp(86px, 23vw, 112px) !important;
+  }
+}
+
+
+/* ==========================================================================
+   4:6 Spread Ratio & Retro Analog Radio Chassis（復古實體收音機造型）
+   ========================================================================== */
+
+/* 桌機版調整為 4:6（左 40% 雙路線導覽・右 60% 復古實體電台收音機） */
+@media (min-width: 1080px) {
+  .routes-radio-spread {
+    grid-template-columns: 4fr 6fr;
+    gap: clamp(1rem, 1.8vw, 1.55rem);
+  }
+
+  .spread-routes-col .guide-route-img-wrap {
+    width: clamp(104px, 10.2vw, 138px);
+  }
+
+  .spread-routes-col .guide-route-content h3 {
+    font-size: clamp(1.45rem, min(2vw, 2.9vh), 2rem);
+  }
+}
+
+/* 復古實體收音機機身（Retro Analog Boombox / Radio） */
+.radio-hardware {
+  position: relative;
+  background: linear-gradient(180deg, #252B30 0%, #161A1D 100%);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.45),
+    10px 10px 0 var(--ink);
+  padding: clamp(0.95rem, 1.8vh, 1.45rem) clamp(1rem, 1.8vw, 1.5rem) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.65rem, 1.3vh, 1rem);
+  overflow: visible;
+}
+
+/* 機身頂部伸縮金屬天線 */
+.radio-antenna {
+  position: absolute;
+  top: -34px;
+  left: 38px;
+  width: 150px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.antenna-rod {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 145px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D5D9DC, #F7F9FA, #8D969E);
+  border: 2px solid var(--ink);
+  transform-origin: left bottom;
+  transform: rotate(-12deg);
+}
+
+.antenna-tip {
+  position: absolute;
+  left: 136px;
+  bottom: 27px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--yl-yellow);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 0 0 0 rgba(246, 208, 59, 0.8);
+}
+
+.radio-hardware.is-playing .antenna-tip {
+  animation: pulseLive 1.4s infinite;
+}
+
+/* 頂部發光類比調頻視窗列 */
+.radio-tuner-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.tuner-glass {
+  background: linear-gradient(180deg, #101D18 0%, #192B23 100%);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: clamp(0.55rem, 1.1vh, 0.85rem) clamp(0.8rem, 1.4vw, 1.1rem);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: box-shadow 0.3s ease;
+}
+
+.radio-hardware.is-playing .tuner-glass {
+  box-shadow:
+    inset 0 0 22px rgba(246, 208, 59, 0.22),
+    inset 0 4px 12px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(246, 208, 59, 0.22);
+}
+
+.tuner-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.tuner-leds {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.tuner-led-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tuner-led-stereo {
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.radio-hardware.is-playing .tuner-led-stereo {
+  color: #FF6B4A;
+  text-shadow: 0 0 8px rgba(255, 107, 74, 0.8);
+}
+
+.tuner-freq-digital {
+  font-size: clamp(0.86rem, 1.5vh, 1.05rem);
+  font-weight: 700;
+  color: var(--yl-yellow);
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 10px rgba(246, 208, 59, 0.55);
+}
+
+.tuner-glass .radio-dial {
+  min-width: 0;
+  width: 100%;
+}
+
+.tuner-glass .dial-scale {
+  color: rgba(255, 244, 214, 0.72);
+  font-size: 0.68rem;
+  margin-bottom: 0.3rem;
+}
+
+.tuner-glass .dial-rail {
+  height: 11px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 200, 0.45) 0 2px,
+      transparent 2px 11px
+    ),
+    rgba(0, 0, 0, 0.35);
+}
+
+.tuner-glass .dial-needle {
+  top: -5px;
+  left: 72%;
+  width: 5px;
+  height: 21px;
+  border-radius: 3px;
+  background: #FF5533;
+  box-shadow: 0 0 10px rgba(255, 85, 51, 0.95);
+  transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 右側旋鈕與穿山甲 DJ */
+.tuner-knobs-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.radio-knob {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.knob-cap {
+  position: relative;
+  width: clamp(46px, 6.2vh, 58px);
+  height: clamp(46px, 6.2vh, 58px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #58636C, #23292E 68%, #111417 100%);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.28),
+    3px 4px 0 var(--ink);
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.knob-notch {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 4px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--yl-yellow);
+  transform: translateX(-50%);
+}
+
+.radio-knob:hover .knob-cap {
+  border-color: var(--yl-yellow);
+}
+
+.knob-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* 收音機中段：左側復古圓點喇叭網 ＋ 右側主控面板 */
+.radio-body-bay {
+  display: grid;
+  grid-template-columns: clamp(92px, 10.5vw, 132px) 1fr;
+  gap: clamp(0.75rem, 1.3vw, 1.15rem);
+  align-items: stretch;
+  flex: 1;
+}
+
+.radio-speaker-grille {
+  position: relative;
+  border-radius: 16px;
+  border: 3px solid var(--ink);
+  background-color: #121619;
+  background-image: radial-gradient(rgba(255, 244, 214, 0.26) 2px, transparent 2.2px);
+  background-size: 11px 11px;
+  box-shadow:
+    inset 0 6px 16px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.radio-speaker-grille::before {
+  content: "";
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(246, 208, 59, 0.22);
+  background: radial-gradient(circle, rgba(246, 208, 59, 0.12) 0%, transparent 68%);
+  transition: transform 0.2s ease;
+}
+
+.radio-hardware.is-playing .radio-speaker-grille::before {
+  animation: speakerThump 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes speakerThump {
+  from { transform: scale(0.94); opacity: 0.55; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+
+.speaker-brand {
+  position: absolute;
+  bottom: 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  background: var(--yl-yellow);
+  color: var(--ink);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  border: 1.5px solid var(--ink);
+}
+
+.radio-center-console {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.radio-hardware .radio-now-playing {
+  background: #111518;
+  border: 2.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: clamp(0.6rem, 1.15vh, 0.9rem) clamp(0.75rem, 1.2vw, 1rem) !important;
+  margin-bottom: clamp(0.45rem, 0.9vh, 0.7rem);
+  gap: 0.85rem;
+}
+
+.radio-presets-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 244, 214, 0.62);
+  margin-bottom: 0.35rem;
+}
+
+/* 機械式頻道按鍵（立體按壓手感） */
+.radio-hardware .radio-track-item {
+  background: linear-gradient(180deg, #2D343A 0%, #21272C 100%);
+  border: 2.5px solid var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 3px 0 var(--ink);
+}
+
+.radio-hardware .radio-track-item.is-selected {
+  background: linear-gradient(180deg, #3A341C 0%, #2A2514 100%);
+  border-color: var(--yl-yellow);
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.5),
+    0 1px 0 var(--ink);
+}
+
+/* 平板與手機響應式：小螢幕收起側邊喇叭網讓出完整閱讀空間 */
+@media (max-width: 680px) {
+  .radio-antenna {
+    display: none;
+  }
+
+  .radio-tuner-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .tuner-knobs-wrap {
+    justify-content: space-between;
+  }
+
+  .radio-body-bay {
+    grid-template-columns: 1fr;
+  }
+
+  .radio-speaker-grille {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   9:16 Portrait Video Speed-Blur Ambient Stage & Real Photo Framing
+   ========================================================================== */
+
+/* 實拍小黃間正面照構圖對齊（保留招牌、Super Cub 與黃色 OPEN 立牌） */
+.destination-photo-frame img {
+  object-position: center 44%;
+}
+
+.route-card-b .route-card-media img:first-child,
+.guide-route-b .guide-route-img-wrap img:first-child {
+  object-position: center 46%;
+}
+
+/* 階段三：直式影片動態光影模糊＋速度線層次 */
+.player-viewport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090B0D;
+}
+
+.sim-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.stage-player.is-portrait-video .sim-canvas {
+  filter: blur(26px) saturate(1.42) brightness(0.62);
+  transform: scale(1.16);
+  transition: transform 0.25s ease-out;
+}
+
+.sim-speed-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.stage-player.is-portrait-video .sim-speed-canvas {
+  opacity: 1;
+}
+
+.sim-video {
+  display: none;
+  position: relative;
+  z-index: 3;
+}
+
+.sim-video.is-active {
+  display: block;
+}
+
+/* 電腦／平板橫螢幕播放 9:16 直式影片：中央完整清晰無裁切＋柔和光影融合邊界 */
+.stage-player.is-portrait-video .sim-video.is-active {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100dvh;
+  object-fit: contain;
+  box-shadow:
+    0 0 70px rgba(0, 0, 0, 0.72),
+    0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+/* 手機直拿或展場旋轉 90 度直立螢幕：自動無黑邊全滿版播放 */
+@media (orientation: portrait) {
+  .stage-player.is-portrait-video .sim-video.is-active {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: none;
+  }
+
+  .stage-player.is-portrait-video .sim-speed-canvas {
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================================================
+   Stage 2 Route Selection: Full-Bleed Photo Cards（滿版照片・無白底）
+   ========================================================================== */
+.route-select-card {
+  position: relative;
+  overflow: hidden !important;
+  background: var(--ink) !important;
+  color: var(--white) !important;
+  min-height: clamp(390px, 64vh, 560px);
+  justify-content: flex-end;
+}
+
+.route-select-card .route-card-media {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  border-bottom: none !important;
+  z-index: 1;
+}
+
+.route-select-card .route-card-media img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.route-select-card .route-card-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 16, 16, 0.16) 0%,
+    rgba(16, 16, 16, 0.28) 34%,
+    rgba(14, 14, 14, 0.84) 68%,
+    rgba(12, 12, 12, 0.95) 100%
+  ) !important;
+}
+
+/* 標籤置頂左，動物角色置頂右，讓下方完整留給文字與出發按鈕 */
+.route-select-card .route-tape-badge {
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+}
+
+.route-select-card .route-badge {
+  top: 3.35rem;
+  bottom: auto !important;
+  left: 1rem;
+  z-index: 3;
+}
+
+.route-select-card .route-card-mascot {
+  top: 0.75rem;
+  bottom: auto !important;
+  right: 0.75rem;
+  z-index: 3;
+  width: clamp(84px, 12vh, 124px) !important;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+}
+
+.route-select-card .route-card-body {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  flex: 0 0 auto !important;
+  background: transparent !important;
+  padding: clamp(5.5rem, 12vh, 8.5rem) clamp(1.25rem, 2vw, 1.75rem) clamp(1.2rem, 2.2vh, 1.65rem) !important;
+  gap: clamp(0.55rem, 1.2vh, 0.85rem) !important;
+}
+
+.route-select-card .route-card-name {
+  color: var(--white) !important;
+}
+
+.route-select-card .route-path-pill {
+  background: rgba(20, 20, 20, 0.78) !important;
+  color: var(--white) !important;
+  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(6px);
+}
+
+.route-select-card .path-arrow {
+  color: var(--yl-yellow) !important;
+}
+
+.route-card-a .path-highlight {
+  color: #7EE8EE !important;
+}
+
+.route-card-b .path-highlight {
+  color: #FFB07C !important;
+}
+
+.route-select-card .route-preview-text {
+  color: rgba(255, 253, 248, 0.92) !important;
+}
+
+.route-select-card .btn-select-route {
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* Tablet & Mobile full-bleed card height tuning */
+@media (max-width: 1079px) {
+  .route-select-card {
+    min-height: 410px;
+  }
+}
+
+@media (max-width: 680px) {
+  .route-select-card {
+    min-height: 360px;
+  }
+
+  .route-select-card .route-card-mascot {
+    width: 78px !important;
+  }
+
+  .route-select-card .route-card-body {
+    padding: 5.5rem 1.15rem 1.25rem !important;
+  }
+}
+
+
+/* 電台切換對頻中：調頻視窗微閃＋指針微顫特效 */
+.radio-hardware.is-tuning .tuner-glass {
+  animation: tunerStaticFlicker 0.14s steps(2, end) infinite;
+}
+
+.radio-hardware.is-tuning .dial-needle {
+  animation: needleJitter 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes tunerStaticFlicker {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.24) contrast(1.08); }
+  100% { filter: brightness(0.92); }
+}
+
+@keyframes needleJitter {
+  from { transform: translateX(-3px); }
+  to { transform: translateX(3px); }
+}

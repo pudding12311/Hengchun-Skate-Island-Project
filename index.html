@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>恆春板島｜HENGCHUN SKATE ISLAND — 整個恆春，都是我的滑板場</title>
+  <meta name="description" content="《聽見恆春的100種聲音》成果發表《恆春板島》：想像整個恆春，都是我的滑板場。不用戴頭盔，踩上板就能滑遍整座恆春。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 海報孔版印刷細緻墨點質感層 -->
+  <div class="riso-speckles" aria-hidden="true"></div>
+
+  <!-- 桌機單頁切換右側圓點導覽 -->
+  <nav id="page-dots" class="page-dots" aria-label="單頁快速切換">
+    <a href="#stage-hero" class="page-dot is-active" data-section="stage-hero" title="01 封面"><span>封面</span></a>
+    <a href="#section-concept" class="page-dot" data-section="section-concept" title="02 裝置介紹"><span>裝置</span></a>
+    <a href="#section-routes" class="page-dot" data-section="section-routes" title="03 路線與電台"><span>路線電台</span></a>
+    <a href="#section-destination" class="page-dot" data-section="section-destination" title="04 小黃間"><span>小黃間</span></a>
+    <a href="#section-credits" class="page-dot" data-section="section-credits" title="05 共創紀錄"><span>共創名單</span></a>
+  </nav>
+
+  <!-- 階段四專屬懸浮導覽列（滑入內容區後浮現） -->
+  <header id="sticky-nav" class="sticky-nav" aria-label="主要導覽">
+    <div class="sticky-nav-inner">
+      <a href="#stage-hero" class="nav-brand">
+        <img src="assets/animals/dog.png" alt="" class="nav-brand-mascot" aria-hidden="true" />
+        <span class="nav-brand-zh">恆春板島</span>
+        <span class="nav-brand-en">小黃間</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#section-concept">裝置介紹</a>
+        <a href="#section-routes">路線與電台</a>
+        <a href="#section-destination">小黃間</a>
+        <a href="#section-credits">共創紀錄</a>
+      </nav>
+      <div class="nav-right-actions">
+        <button type="button" class="nav-cta-btn" data-action="open-routes">
+          踏上滑板體驗 →
+        </button>
+        <button type="button" id="btn-mobile-menu" class="nav-menu-toggle" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <!-- 手機／平板下拉快速跳轉選單 -->
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="行動版頁面導覽" aria-hidden="true">
+      <a href="#stage-hero" class="mobile-nav-link">00｜首頁封面</a>
+      <a href="#section-concept" class="mobile-nav-link">01｜裝置介紹與三大意象</a>
+      <a href="#section-routes" class="mobile-nav-link">02｜雙路線與 FM 104.8 電台</a>
+      <a href="#section-destination" class="mobile-nav-link">03｜終點站・小黃間</a>
+      <a href="#section-credits" class="mobile-nav-link">04｜三天共創與團隊名單</a>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       【階段一】全螢幕入口首頁（Landing Hero — 經典海報風格）
+       ========================================================= -->
+  <section id="stage-hero" class="stage-hero">
+    <!-- 頂部台徽與小黃間海報圓印章 -->
+    <div class="hero-topbar">
+      <div class="brand-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="brand-zh">恆春板島</span>
+        <span class="brand-divider">｜</span>
+        <span class="brand-en mono">HENGCHUN SKATE ISLAND</span>
+      </div>
+
+      <!-- 海報原版線條風格：小黃間圓形徽章 -->
+      <a href="#section-destination" class="xhj-poster-stamp" title="前往終點站：小黃間 CAFE×SPORTS×CUB">
+        <svg viewBox="0 0 120 120" class="xhj-stamp-svg" aria-label="小黃間 CAFE×SPORTS×CUB">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="3.2" />
+          <path d="M22 46 H98" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.55" />
+          <text x="60" y="37" text-anchor="middle" fill="currentColor" font-size="22" font-weight="900" font-family="Noto Sans TC, sans-serif">小</text>
+          <text x="60" y="53" text-anchor="middle" fill="currentColor" font-size="7.4" font-weight="700" letter-spacing="0.8" font-family="Space Mono, monospace">CAFE × SPORTS × CUB</text>
+          <text x="60" y="88" text-anchor="middle" fill="currentColor" font-size="31" font-weight="900" letter-spacing="2" font-family="Noto Sans TC, sans-serif">黃間</text>
+        </svg>
+      </a>
+    </div>
+
+    <!-- 海報核心傾斜大字排版區 -->
+    <div class="hero-poster-stage">
+      <div class="hero-poster-copy">
+        <div class="poster-kicker-row">
+          <span class="poster-word-imagine">想像</span>
+          <span class="poster-fm-sticker mono">FM 104.8 LIVE</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-sub">整個恆春，都是我的</span>
+          <span class="hero-title-giant">滑板場。</span>
+        </h1>
+
+        <!-- 主要行動按鈕（CTA） -->
+        <div class="hero-actions">
+          <button type="button" id="btn-start-experience" class="btn-primary-hero" data-action="open-routes">
+            <span class="btn-label">踏上滑板・開始體驗</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 海報側邊漂浮裝飾：兔子與松鼠先遣隊（桌機顯示） -->
+      <div class="hero-side-stickers" aria-hidden="true">
+        <div class="floating-sticker sticker-rabbit">
+          <img src="assets/animals/rabbit.png" alt="" />
+          <span class="sticker-bubble">免戴頭盔！</span>
+        </div>
+        <div class="floating-sticker sticker-squirrel">
+          <img src="assets/animals/squirrel.png" alt="" />
+          <span class="sticker-bubble">出發去小黃間！</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 海報經典：艾比路斑馬線動物滑板大遊行 -->
+    <div class="hero-crosswalk-zone">
+      <div class="crosswalk-stripes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="animal-parade" aria-label="拿著滑板過馬路的恆春動物們">
+        <button type="button" class="parade-animal animal-boar" data-animal="boar" data-speech="迎風衝刺，誰都攔不住！">
+          <span class="animal-bubble">迎風衝刺！</span>
+          <img src="assets/animals/boar.png" alt="抱著滑板的山豬" />
+        </button>
+        <button type="button" class="parade-animal animal-pangolin" data-animal="pangolin" data-speech="帶你聽見恆春街頭的聲音！">
+          <span class="animal-bubble">聽見恆春！</span>
+          <img src="assets/animals/pangolin.png" alt="抱著青色滑板的穿山甲" />
+        </button>
+        <button type="button" class="parade-animal animal-deer" data-animal="deer" data-speech="南門圓環過彎，我最熟！">
+          <span class="animal-bubble">南門過彎！</span>
+          <img src="assets/animals/deer.png" alt="抱著灰綠滑板的梅花鹿" />
+        </button>
+        <button type="button" class="parade-animal animal-dog" data-animal="dog" data-speech="終點站中山路 57 號見！">
+          <span class="animal-bubble">小黃間見！</span>
+          <img src="assets/animals/dog.png" alt="抱著黃色滑板的黑狗" />
+        </button>
+      </div>
+    </div>
+
+    <!-- 底部座標資訊與右下角輔助連結 -->
+    <div class="hero-bottombar">
+      <div class="hero-route-preview mono">
+        <span>START: 恆春轉運站</span>
+        <span class="sep">━━</span>
+        <span>END: 小黃間 CAFE×SPORTS×CUB</span>
+      </div>
+
+      <a href="#stage-post" id="btn-direct-explore" class="hero-skip-link">
+        直接瀏覽專案介紹 <span class="down-arrow">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       【階段二】路線選擇畫面（Route Selection — 海報雙路線貼紙卡）
+       ========================================================= -->
+  <section id="stage-routes" class="stage-overlay stage-routes" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="route-select-title">
+    <div class="routes-backdrop"></div>
+    <div class="routes-container">
+      <div class="routes-header">
+        <button type="button" class="btn-ghost-back" data-action="close-routes">
+          ← 返回首頁
+        </button>
+        <div class="routes-header-center">
+          <span class="section-kicker mono">STEP 01 / ROUTE SELECTION</span>
+          <h2 id="route-select-title" class="routes-title">選擇你的今日滑行路線</h2>
+          <p class="routes-subtitle">兩條路線皆從恆春轉運站出發，終點降落在地滑板複合空間「小黃間」。</p>
+        </div>
+        <button type="button" class="btn-ghost-skip" data-action="skip-to-story">
+          直接看介紹 ↓
+        </button>
+      </div>
+
+      <div class="route-cards-grid">
+        <!-- 路線卡片 A：味覺補給線 -->
+        <article class="route-select-card route-card-a" data-route="A">
+          <div class="route-card-media">
+            <img src="assets/images/route-mungbean.jpg" alt="味覺補給線：巷口綠豆蒜與恆春老街" />
+            <div class="route-card-scrim"></div>
+            <span class="route-tape-badge">恆春美食獵人</span>
+            <span class="route-badge mono">ROUTE A</span>
+            <img src="assets/animals/squirrel.png" alt="松鼠領航味覺補給線" class="route-card-mascot" />
+          </div>
+
+          <div class="route-card-body">
+            <div class="route-card-top">
+              <h3 class="route-card-name">味覺補給線</h3>
+              <div class="route-path-pill">
+                <span>恆春轉運站</span>
+                <span class="path-arrow">→</span>
+                <span class="path-highlight">巷口綠豆蒜</span>
+                <span class="path-arrow">→</span>
+                <span>小黃間</span>
+              </div>
+            </div>
+
+            <div class="route-tags">
+              <span>#慢活體驗</span>
+              <span>#舌尖翻板</span>
+              <span>#新手友善</span>
+            </div>
+
+            <p class="route-preview-text">
+              從轉運站滑進老街，先來碗冷熱交織的綠豆蒜補能量，最後在「小黃間」漂亮煞停。
+            </p>
+
+            <button type="button" class="btn-select-route" data-action="start-route" data-route="A">
+              <span>選擇此路線出發</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- 路線卡片 B：古城巡航線 -->
+        <article class="route-select-card route-card-b" data-route="B">
+          <div class="route-card-media">
+            <img src="assets/images/route-southgate.jpg" alt="古城巡航線：恆春南門紅磚圓環" />
+            <div class="route-card-scrim"></div>
+            <span class="route-tape-badge">恆春城門巡禮</span>
+            <span class="route-badge mono">ROUTE B</span>
+            <img src="assets/animals/deer.png" alt="梅花鹿領航古城巡航線" class="route-card-mascot" />
+          </div>
+
+          <div class="route-card-body">
+            <div class="route-card-top">
+              <h3 class="route-card-name">古城巡航線</h3>
+              <div class="route-path-pill">
+                <span>恆春轉運站</span>
+                <span class="path-arrow">→</span>
+                <span class="path-highlight">南門圓環</span>
+                <span class="path-arrow">→</span>
+                <span>小黃間</span>
+              </div>
+            </div>
+
+            <div class="route-tags">
+              <span>#1875百年古城</span>
+              <span>#圓環過彎</span>
+              <span>#速度感</span>
+            </div>
+
+            <p class="route-preview-text">
+              迎著百年落山風直奔南門，沿紅磚圓環切出流暢弧線、穿越城洞，完成街頭巡航。
+            </p>
+
+            <button type="button" class="btn-select-route" data-action="start-route" data-route="B">
+              <span>選擇此路線出發</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       【階段三】純淨全螢幕模擬播放器（無 HUD・直式影片自動動態速度感延展）
+       ========================================================= -->
+  <section id="stage-player" class="stage-overlay stage-player" aria-hidden="true" role="dialog" aria-modal="true" aria-label="沉浸式滑板模擬播放器">
+    <div class="player-viewport" id="player-viewport">
+      <!-- 背景光影模糊層（實時取樣影片色彩光影） -->
+      <canvas id="sim-canvas" class="sim-canvas"></canvas>
+      <!-- 兩側速度線與落山風動感粒子層 -->
+      <canvas id="sim-speed-canvas" class="sim-speed-canvas" aria-hidden="true"></canvas>
+      <!-- 完整清晰 9:16 實拍影片主體 -->
+      <video id="sim-video" class="sim-video" playsinline preload="metadata"></video>
+    </div>
+
+    <!-- 影片播畢浮層（End Screen Overlay） -->
+    <div id="player-end-overlay" class="player-end-overlay" aria-hidden="true">
+      <div class="end-card">
+        <img src="assets/animals/dog.png" alt="拿著黃色滑板的黑狗歡迎你抵達小黃間" class="end-mascot" />
+        <div class="end-badge mono">ARRIVED・終點站抵達 小黃間</div>
+        <h2 class="end-title">漂亮煞停！你已抵達終點站——「小黃間」。</h2>
+        <p id="end-route-summary" class="end-subtitle">
+          你剛完成「味覺補給線」的恆春板道巡航，推開中山路 57 號的門，來杯冰涼飲品吧。
+        </p>
+
+        <div class="end-actions">
+          <button type="button" id="btn-end-other-route" class="btn-end-primary" data-action="switch-route">
+            再滑一趟：體驗另一條路線
+          </button>
+          <button type="button" class="btn-end-secondary" data-action="goto-destination">
+            走進「小黃間」：查看店家與地圖
+          </button>
+          <button type="button" class="btn-end-tertiary" data-action="goto-concept">
+            下滑探索裝置秘密與共創故事 ↓
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       【階段四】體驗後的深度內容區（Post-Experience Sections — 海報誌風格）
+       ========================================================= -->
+  <main id="stage-post" class="stage-post">
+
+    <!-- 區塊 1：體驗概念與類 VR 裝置介紹 -->
+    <section id="section-concept" class="post-section section-concept">
+      <div class="container">
+        <div class="section-header-with-mascot reveal">
+          <div class="section-header">
+            <span class="poster-black-pill">01 / 我們的點子・CONCEPT &amp; DEVICE</span>
+            <h2 class="section-title">不用戴頭盔，踩上板就能滑遍整座恆春</h2>
+          </div>
+          <img src="assets/animals/squirrel.png" alt="松鼠拿著橘色滑板招呼" class="section-header-mascot mascot-flip" />
+        </div>
+
+        <div class="concept-grid concept-grid-clean">
+          <div class="concept-narrative reveal">
+            <div class="poster-paper-box">
+              <p class="lead-paragraph">
+                這是一座結合實體滑板體感與聲景廣播的沉浸式體驗裝置。你不需要具備高超的滑板技巧，只要雙腳踏上板身、微調重心左右傾壓，體驗眼前的速度感和半島街景。耳機裡同步播送著「恆春板島專屬電台」，伴隨輪軸壓過柏油路面的顛簸、迎面吹拂的落山風聲，以及在地店家的聲音故事，滑進國境之南的日常風景裡。
+              </p>
+            </div>
+          </div>
+
+          <div class="gameplay-column reveal">
+            <div class="gameplay-cards gameplay-cards-stack">
+              <div class="gameplay-card">
+                <div class="gameplay-num mono">STEP 01</div>
+                <h3>踏上板身</h3>
+                <p>站上固定式動態平衡底座，零基礎也能安心體驗。</p>
+              </div>
+              <div class="gameplay-card">
+                <div class="gameplay-num mono">STEP 02</div>
+                <h3>聆聽電台</h3>
+                <p>戴上耳機，同步接收落山風、街景音與小黃間故事。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三大在地意象文案卡片 -->
+        <div class="imagery-block">
+          <div class="subblock-heading reveal">
+            <span class="poster-black-pill pill-small">LOCAL IMAGERY / 三大在地意象</span>
+          </div>
+
+          <div class="imagery-grid">
+            <article class="imagery-card card-tint-yellow reveal">
+              <div class="imagery-card-head">
+                <span class="imagery-num mono">01</span>
+                <span class="imagery-tag">滑板動感</span>
+              </div>
+              <img src="assets/animals/boar.png" alt="山豬" class="imagery-sticker" />
+              <h3>風與速度</h3>
+              <p>
+                逆著清爽落山風馳騁，板輪劃破柏油的摩擦聲甩開重力與煩惱，滑出你的恆春路線。
+              </p>
+            </article>
+
+            <article class="imagery-card card-tint-teal reveal">
+              <div class="imagery-card-head">
+                <span class="imagery-num mono">02</span>
+                <span class="imagery-tag">味覺補給</span>
+              </div>
+              <img src="assets/animals/pangolin.png" alt="穿山甲" class="imagery-sticker" />
+              <h3>綠豆蒜</h3>
+              <p>
+                轉進巷口來碗熱騰騰的綠豆蒜，濃稠勾芡遇上黑糖與碎冰，彷彿舌尖上的翻板碰撞。
+              </p>
+            </article>
+
+            <article class="imagery-card card-tint-orange reveal">
+              <div class="imagery-card-head">
+                <span class="imagery-num mono">03</span>
+                <span class="imagery-tag">歷史弧線</span>
+              </div>
+              <img src="assets/animals/deer.png" alt="梅花鹿" class="imagery-sticker" />
+              <h3>南門</h3>
+              <p>
+                繞進南門紅磚圓環，百年城牆化作天然轉角；穿過拱洞，像在歷史與當下間漂亮落地。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 2：雙路線完整導覽與電台點播機（海報亮橘主題區・單頁雙欄雜誌排版） -->
+    <section id="section-routes" class="post-section section-routes-guide section-poster-orange">
+      <div class="container section-page-inner">
+        <div class="section-header-with-mascot reveal">
+          <div class="section-header">
+            <span class="poster-black-pill">02 / 聲音進入沈浸體驗・ROUTES &amp; FM 104.8</span>
+            <h2 class="section-title text-poster-white">雙路線完整導覽與電台點播機</h2>
+          </div>
+          <img src="assets/animals/rabbit.png" alt="兔子拿著滑板" class="section-header-mascot" />
+        </div>
+
+        <div class="routes-radio-spread">
+          <!-- 左欄：雙路線導覽 + 1875 歷史冷知識 -->
+          <div class="spread-routes-col">
+            <div class="guide-routes-grid">
+              <!-- 路線 A 深度介紹 -->
+              <article class="guide-route-card guide-route-a reveal">
+                <div class="guide-route-img-wrap">
+                  <img src="assets/images/route-mungbean.jpg" alt="味覺補給線：巷口綠豆蒜" />
+                  <span class="guide-tape-tag">恆春美食獵人</span>
+                  <img src="assets/animals/squirrel.png" alt="松鼠" class="guide-mascot" />
+                </div>
+                <div class="guide-route-content">
+                  <div class="guide-route-top-row">
+                    <h3>味覺補給線</h3>
+                    <span class="guide-route-path mono">轉運站 → 綠豆蒜 → 小黃間</span>
+                  </div>
+                  <p>
+                    旅人慢活模式！從轉運站滑進老街，先以熱勾芡配碎冰的「綠豆蒜」味覺補給，再轉進靜謐巷弄降落「小黃間」，把廣播故事變成手裡的一杯冰飲。
+                  </p>
+                  <button type="button" class="btn-try-route" data-action="start-route" data-route="A">
+                    進入模擬器重溫路線 A →
+                  </button>
+                </div>
+              </article>
+
+              <!-- 路線 B 深度介紹 -->
+              <article class="guide-route-card guide-route-b reveal">
+                <div class="guide-route-img-wrap">
+                  <img src="assets/images/route-southgate.jpg" alt="古城巡航線：恆春南門圓環" />
+                  <span class="guide-tape-tag">恆春城門巡禮</span>
+                  <img src="assets/animals/deer.png" alt="梅花鹿" class="guide-mascot" />
+                </div>
+                <div class="guide-route-content">
+                  <div class="guide-route-top-row">
+                    <h3>古城巡航線</h3>
+                    <span class="guide-route-path mono">轉運站 → 南門 → 小黃間</span>
+                  </div>
+                  <p>
+                    迎著百年落山風從轉運站加速直奔 1875 年的「南門」。壓低重心沿紅磚圓環切出弧線、穿過光影城洞，最後順風降落「小黃間」，把疾風收進今晚的微醺。
+                  </p>
+                  <button type="button" class="btn-try-route" data-action="start-route" data-route="B">
+                    進入模擬器重溫路線 B →
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <!-- 歷史冷知識框（Trivia） -->
+            <aside class="trivia-box reveal" aria-label="歷史冷知識">
+              <div class="trivia-stamp mono">
+                <span>EST.</span>
+                <strong>1875</strong>
+              </div>
+              <div class="trivia-body">
+                <span class="trivia-label mono">HISTORICAL TRIVIA・歷史冷知識</span>
+                <p>
+                  <strong>你知道嗎？</strong> 建於 1875 年的恆春古城是台灣唯一保留四座城門的古城，昔日抵禦強風的紅磚拱門，如今成了最經典的天然弧形滑道！
+                </p>
+              </div>
+            </aside>
+          </div>
+
+          <!-- 右欄：FM 104.8 復古實體收音機造型點播機（Retro Analog Radio） -->
+          <div class="radio-deck radio-hardware reveal" id="radio-deck">
+            <!-- 收音機伸縮天線與頂部提把裝飾 -->
+            <div class="radio-antenna" aria-hidden="true">
+              <span class="antenna-tip"></span>
+              <span class="antenna-rod"></span>
+            </div>
+
+            <!-- 頂部類比發光調頻視窗（Backlit FM Tuning Window） -->
+            <div class="radio-tuner-panel">
+              <div class="tuner-glass">
+                <div class="tuner-top-row">
+                  <div class="tuner-leds">
+                    <span class="tuner-led-group">
+                      <span class="radio-live-dot" id="radio-live-dot"></span>
+                      <span class="mono">ON AIR</span>
+                    </span>
+                    <span class="tuner-led-stereo mono">● STEREO</span>
+                  </div>
+                  <span id="radio-freq-readout" class="tuner-freq-digital mono">FM 104.8 MHz</span>
+                </div>
+
+                <!-- 類比刻度尺與會移動的橘紅指針 -->
+                <div class="radio-dial" aria-hidden="true">
+                  <div class="dial-scale mono">
+                    <span>88</span><span>94</span><span>100</span><span class="dial-active">104.8</span><span>108</span>
+                  </div>
+                  <div class="dial-rail">
+                    <div class="dial-needle" id="radio-dial-needle"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側實體旋鈕（點擊 TUNE 可切台）與穿山甲 DJ -->
+              <div class="tuner-knobs-wrap">
+                <img src="assets/animals/pangolin.png" alt="穿山甲 DJ" class="radio-dj-mascot" id="radio-dj-mascot" />
+                <button type="button" id="radio-tune-knob" class="radio-knob" title="點擊旋鈕切換下一首電台頻道" aria-label="旋轉調頻切換頻道">
+                  <span class="knob-cap"><i class="knob-notch"></i></span>
+                  <span class="knob-label mono">TUNE</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 中央喇叭孔網格 ＋ 正在播放與等化器面板 -->
+            <div class="radio-body-bay">
+              <!-- 左側復古圓點喇叭網 -->
+              <div class="radio-speaker-grille" aria-hidden="true">
+                <span class="speaker-brand mono">FM 104.8</span>
+              </div>
+
+              <!-- 中央播放視窗與機械按鍵 -->
+              <div class="radio-center-console">
+                <div class="radio-now-playing">
+                  <button type="button" id="radio-main-toggle" class="radio-play-circle" aria-label="播放或暫停電台">
+                    ▶
+                  </button>
+
+                  <div class="radio-now-info">
+                    <div class="radio-now-meta">
+                      <span id="radio-now-tag" class="radio-tag mono">ON AIR・電台開場</span>
+                      <span id="radio-now-time" class="radio-time mono">0:00 / 1:07</span>
+                    </div>
+                    <div id="radio-now-title" class="radio-now-title">Track 01｜電台開場：恆春板島路線導覽</div>
+                    <p id="radio-now-note" class="radio-now-note">
+                      戴上耳機收聽 FM 104.8 恆春板島開場導覽，跟著聲音一起滑進國境之南的日常風景。
+                    </p>
+
+                    <div class="radio-progress-bar" id="radio-progress-bar" role="slider" aria-label="音軌進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="radio-progress-fill" id="radio-progress-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="radio-eq" id="radio-eq" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <!-- 機械頻道按鍵列（Track 01 / 02 / 03） -->
+                <div class="radio-presets-label mono">PRESET CHANNELS・點選頻道按鍵收聽</div>
+                <div class="radio-tracklist" id="radio-tracklist" role="list">
+                  <!-- 由 app.js 依 config.js 動態渲染並綁定播放 -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 3：實體終點站導流 — 小黃間 CAFE×SPORTS×CUB -->
+    <section id="section-destination" class="post-section section-destination">
+      <div class="container">
+        <div class="section-header-with-mascot reveal">
+          <div class="section-header">
+            <span class="poster-black-pill">03 / FINAL DESTINATION・小黃間</span>
+            <h2 class="section-title">兩條路線的盡頭，都是我們為你留好的位置</h2>
+          </div>
+          <img src="assets/animals/dog.png" alt="抱著小黃間黃色滑板的黑狗" class="section-header-mascot" />
+        </div>
+
+        <div class="destination-grid">
+          <div class="destination-visual reveal">
+            <div class="destination-photo-frame">
+              <img src="assets/images/xiaohuangjian-cafe.jpg" alt="小黃間 CAFE×SPORTS×CUB 恆春滑板與咖啡複合空間" />
+              <div class="destination-photo-tag">
+                <span class="mono">END STOP・終點站</span>
+                <strong>小黃間 CAFE×SPORTS×CUB</strong>
+              </div>
+            </div>
+
+            <!-- 恆春步行距離概念微地圖 -->
+            <div class="walk-mini-map">
+              <div class="walk-map-header mono">WALKING DISTANCE・恆春老街散步半徑</div>
+              <div class="walk-map-nodes">
+                <div class="walk-node">
+                  <span class="node-dot"></span>
+                  <span>恆春轉運站</span>
+                </div>
+                <div class="walk-connector">
+                  <span class="walk-badge">步行 2～3 分</span>
+                  <span class="walk-line" aria-hidden="true"></span>
+                </div>
+                <div class="walk-node is-dest">
+                  <div class="walk-dest-pill">
+                    <span class="node-dot"></span>
+                    <span>小黃間</span>
+                  </div>
+                  <span class="walk-dest-addr">中山路 57 號</span>
+                </div>
+                <div class="walk-connector">
+                  <span class="walk-badge">步行 2～3 分</span>
+                  <span class="walk-line" aria-hidden="true"></span>
+                </div>
+                <div class="walk-node">
+                  <span class="node-dot"></span>
+                  <span>恆春南門</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="destination-details reveal">
+            <div class="dest-brand-pill">小黃間 CAFE×SPORTS×CUB</div>
+            <p class="dest-story">
+              位於中山路老街的「小黃間」，融合排灣族原鄉精品咖啡、小米酒特調、美式輕食與滑板文化。店名源自老闆「大房間留給客人、自己住小房間（Yellow Lun）」的諧音幽默，歡迎每位旅人停下腳步小酌歇息。
+            </p>
+
+            <!-- 店家實用資訊卡 -->
+            <div class="shop-info-card">
+              <h3 class="shop-info-heading mono">STORE INFORMATION・店家實用資訊</h3>
+              <dl class="shop-info-list">
+                <div class="shop-info-row">
+                  <dt>店名</dt>
+                  <dd><strong>小黃間 CAFE×SPORTS×CUB</strong></dd>
+                </div>
+                <div class="shop-info-row">
+                  <dt>地址</dt>
+                  <dd>屏東縣恆春鎮中山路 57 號（距離恆春轉運站與南門步行約 2～3 分鐘）</dd>
+                </div>
+                <div class="shop-info-row">
+                  <dt>營業時間</dt>
+                  <dd>12:00 – 24:00（週二公休，實際營業以店家 IG 公告為準）</dd>
+                </div>
+                <div class="shop-info-row">
+                  <dt>招牌推薦</dt>
+                  <dd class="signature-tags">
+                    <span>部落小米酒咖啡</span>
+                    <span>山茶花拿鐵</span>
+                    <span>花生什麼牛（自製小米貝果堡）</span>
+                    <span>巨雞嫩米花</span>
+                  </dd>
+                </div>
+              </dl>
+
+              <a
+                id="link-google-maps"
+                href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E9%BB%83%E9%96%93+CAFE+SPORTS+CUB+%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E4%B8%AD%E5%B1%B1%E8%B7%AF57%E8%99%9F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-maps-cta"
+              >
+                開啟 Google Maps 導航前往小黃間 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 4：三天共創紀錄與團隊名單 + 頁尾（單頁整合收尾） -->
+    <section id="section-credits" class="post-section section-credits section-poster-orange">
+      <div class="container section-page-inner">
+        <div class="section-header-with-mascot reveal">
+          <div class="section-header">
+            <span class="poster-black-pill">04 / BEHIND THE SCENES &amp; CREDITS</span>
+            <h2 class="section-title text-poster-white">三天共創紀錄與團隊名單</h2>
+          </div>
+          <img src="assets/animals/boar.png" alt="山豬滑板應援" class="section-header-mascot" />
+        </div>
+
+        <div class="bts-grid">
+          <!-- 三天共創時間軸 -->
+          <div class="timeline reveal">
+            <h3 class="bts-col-title text-poster-white">三天共創時間軸</h3>
+
+            <ol class="timeline-list">
+              <li class="timeline-item">
+                <div class="timeline-day mono">DAY 1</div>
+                <div class="timeline-card">
+                  <h4>破冰與初探</h4>
+                  <p>團隊集結破冰，走訪恆春街區觀察落山風向、街道紋理與聲音地景。</p>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-day mono">DAY 2</div>
+                <div class="timeline-card">
+                  <h4>從親身踩板到共創迭代</h4>
+                  <ul class="day2-sublist">
+                    <li>
+                      <span class="time-pill">上午</span>
+                      <span>跟著小黃間老闆阿倫學基礎滑板，體驗重心轉移與迎風滑行。</span>
+                    </li>
+                    <li>
+                      <span class="time-pill">下午</span>
+                      <span>把「怕摔門檻」化為靈感，打造固定式平衡滑板裝置並展開拍攝與收音。</span>
+                    </li>
+                    <li>
+                      <span class="time-pill">晚上</span>
+                      <span>回到小黃間與老闆阿倫深度對談，結合專業建議優化流程與廣播敘事。</span>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="timeline-item">
+                <div class="timeline-day mono">DAY 3</div>
+                <div class="timeline-card">
+                  <h4>軟硬體整合與正式展出</h4>
+                  <p>完成裝置架設、路線影音與電台音軌校準，正式開放現場體驗。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- 製作團隊名單（Credits） -->
+          <div class="credits-col reveal">
+            <h3 class="bts-col-title text-poster-white">製作團隊名單</h3>
+            <div class="credits-card">
+              <dl id="credits-list" class="credits-list">
+                <!-- 由 app.js 依 config.js 渲染 -->
+              </dl>
+
+              <div class="special-thanks">
+                <span class="thanks-label mono">SPECIAL THANKS・特別感謝</span>
+                <p>小黃間 CAFE×SPORTS×CUB 老闆 阿倫（滑板教學與場地協力）、主辦單位：共聲島團隊（聽見恆春的100種聲音）</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 頁尾（整合於最後一頁底部，確保單頁收尾不產生多餘空白頁） -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-left-group">
+            <div class="footer-crew-strip" aria-label="恆春板島六隻動物全員登場">
+              <img src="assets/animals/boar.png" alt="山豬" />
+              <img src="assets/animals/pangolin.png" alt="穿山甲" />
+              <img src="assets/animals/deer.png" alt="梅花鹿" />
+              <img src="assets/animals/dog.png" alt="黑狗" />
+              <img src="assets/animals/squirrel.png" alt="松鼠" />
+              <img src="assets/animals/rabbit.png" alt="兔子" />
+            </div>
+            <div class="footer-info">
+              <div class="footer-brand">聽見恆春的100種聲音｜恆春板島 HENGCHUN SKATE ISLAND</div>
+              <p class="footer-sub mono">FM 104.8・小黃間・HENGCHUN OLD TOWN, PINGTUNG, TAIWAN</p>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <button type="button" class="footer-link-btn" data-action="back-to-top">
+              回到頂部重新體驗 ↑
+            </button>
+            <span class="footer-sep" aria-hidden="true">｜</span>
+            <a
+              id="link-instagram"
+              href="https://www.instagram.com/explore/tags/%E5%B0%8F%E9%BB%83%E9%96%93/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link-a"
+            >
+              追蹤小黃間 Instagram
+            </a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
